@@ -21,54 +21,54 @@ const updated = 'August 30, 2026'
   esPath="/privacidad"
   schemas={[breadcrumbSchema]}
 >
-  <section class="relative overflow-hidden" style="background:linear-gradient(180deg,#FFFFFF 0%,#F3F0FB 100%)">
-    <div class="container max-w-2xl py-14 lg:py-20">
-      <nav aria-label="Breadcrumb" class="text-[13px] font-bold text-[#9089B8] mb-5">
+  <section class="intro">
+    <div class="site-width max-w-3xl py-12">
+      <nav aria-label="Breadcrumb" class="mb-5 text-base text-neutral-600">
         <a href="/" class="hover:text-primary">Home</a>
         <span aria-hidden="true"> / </span>
         <span aria-current="page">Privacy Policy</span>
       </nav>
-      <h1 class="text-[32px] lg:text-[42px] font-display font-extrabold tracking-[-1px] text-neutral-900 mb-3">Website Privacy Policy</h1>
+      <h1 class="mb-4">Website Privacy Policy</h1>
       <p class="text-lg leading-[1.7] font-medium text-neutral-600">Last updated {updated}</p>
     </div>
   </section>
 
-  <section class="py-16 lg:py-24">
-    <div class="container max-w-3xl">
-      <div class="prose prose-neutral max-w-none space-y-4 text-neutral-600 leading-relaxed">
-        <div class="bg-lavender rounded-2xl p-6 not-prose mb-8">
-          <p class="text-[#4A4F6B] text-sm leading-relaxed">
+  <section class="section">
+    <div class="site-width max-w-3xl">
+      <div class="reading">
+        <div class="note mb-8">
+          <p class="text-neutral-700 text-base leading-relaxed">
             This page covers information collected through this website. It is <strong>not</strong> the clinic's
             HIPAA Notice of Privacy Practices, which governs your protected health information as a patient.
             Ask our front desk for a copy, or call <a href={`tel:${CLINIC.phoneE164}`} class="text-primary font-semibold hover:underline">{CLINIC.phone}</a>.
           </p>
         </div>
 
-        <h2 class="text-xl font-display font-extrabold text-neutral-900">What we collect</h2>
+        <h2>What we collect</h2>
         <p><strong>This website does not collect personal information.</strong> There are no contact forms, no accounts to create, no analytics or tracking scripts, and no cookies set by us. You can read every page without telling us anything about yourself.</p>
         <p>When you contact us, you do so directly — by phone, or by using an email link that opens your own email program. This website does not receive or process that communication; your phone or email provider handles it under its own privacy practices.</p>
         <p>Please don't send medical details, insurance numbers, Social Security numbers, or payment information by email. Email is not a secure channel. Call us and we'll take it over the phone.</p>
 
-        <h2 class="text-xl font-display font-extrabold text-neutral-900">How we use what you send us</h2>
+        <h2>How we use what you send us</h2>
         <p>If you phone or email us, we use what you tell us solely to respond — to handle a scheduling request, answer your question, or direct you to the right person at the clinic. We do not sell your information and we do not use it for advertising.</p>
 
-        <h2 class="text-xl font-display font-extrabold text-neutral-900">Third-party content on this site</h2>
+        <h2>Third-party content on this site</h2>
         <p>The site uses a self-hosted typeface. Pages also embed a Google Map alongside the clinic address, which means your browser contacts Google when the map loads. Google may record your IP address under its own privacy policy. We do not send your information to Google through the map.</p>
         <ul>
           <li><strong>Maps.</strong> Our pages embed a Google Map so you can find us.</li>
         </ul>
         <p>Links to our Facebook and Instagram pages are ordinary links — nothing is sent to those companies unless you click through.</p>
 
-        <h2 class="text-xl font-display font-extrabold text-neutral-900">Your HIPAA rights as a patient</h2>
+        <h2>Your HIPAA rights as a patient</h2>
         <p>Information you share with us as a patient — during a visit, over the phone, or through the patient portal — is protected health information governed by HIPAA and by our Notice of Privacy Practices. That notice explains your rights to access, amend, and restrict the use of your health records.</p>
 
-        <h2 class="text-xl font-display font-extrabold text-neutral-900">Immigration status</h2>
+        <h2>Immigration status</h2>
         <p>We do not ask for or record immigration status, and we do not share patient information with immigration authorities. A Social Security number is not required to receive care.</p>
 
-        <h2 class="text-xl font-display font-extrabold text-neutral-900">Children</h2>
+        <h2>Children</h2>
         <p>This website is not directed at children, and we do not knowingly collect information from children through it. Parents and guardians submit enquiries on behalf of minor patients.</p>
 
-        <h2 class="text-xl font-display font-extrabold text-neutral-900">Questions or requests</h2>
+        <h2>Questions or requests</h2>
         <p>To ask about this policy or request a copy of our Notice of Privacy Practices, contact us:</p>
         <ul>
           <li>Phone: <a href={`tel:${CLINIC.phoneE164}`} class="text-primary hover:underline font-medium">{CLINIC.phone}</a></li>

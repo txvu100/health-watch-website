@@ -15,10 +15,11 @@ interface Props {
   schemas?: Record<string, unknown>[]
   esPath?: string
   enPath?: string
+  switchPath?: string
   noindex?: boolean
 }
 
-const { lang = 'en', esPath, enPath, ...seoProps } = Astro.props
+const { lang = 'en', esPath, enPath, switchPath, ...seoProps } = Astro.props
 ---
 
 <!doctype html>
@@ -26,8 +27,8 @@ const { lang = 'en', esPath, enPath, ...seoProps } = Astro.props
   <head>
     <SEOHead lang={lang} esPath={esPath} enPath={enPath} {...seoProps} />
   </head>
-  <body class="bg-neutral-50 text-neutral-900 antialiased">
-    <Header lang={lang} esPath={esPath} enPath={enPath} />
+  <body class="bg-white text-neutral-900 antialiased">
+    <Header lang={lang} esPath={esPath ?? (lang === 'en' ? switchPath : undefined)} enPath={enPath ?? (lang === 'es' ? switchPath : undefined)} />
     <main id="main-content">
       <slot />
     </main>

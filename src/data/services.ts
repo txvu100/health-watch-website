@@ -100,14 +100,16 @@ export const SERVICES: Service[] = [
 
 Our approach begins with a thorough evaluation of factors that may contribute to high blood pressure, including medical history, medications, diet, physical activity, stress, and underlying health conditions. Call to confirm availability and visit requirements for free blood-pressure checks.
 
-If medication is needed, our providers work with you to find the right prescription and monitor your response over time. We also provide guidance on nutrition, physical activity, weight management, sodium reduction, and other lifestyle changes that can help lower blood pressure and support your treatment plan.`,
+If medication is needed, our providers work with you to find the right prescription and monitor your response over time. We also provide guidance on nutrition, physical activity, weight management, sodium reduction, and other lifestyle changes that can help lower blood pressure and support your treatment plan.
+
+We participate in SoonerCare and Medicare, accept many commercial plans and welcome self-pay patients. Spanish-speaking staff are usually available.`,
     descriptionEs: `La presión arterial alta —también llamada hipertensión— es uno de los principales factores de riesgo de enfermedades del corazón, derrame cerebral y daño renal. Se le conoce como el "asesino silencioso" porque rara vez causa síntomas hasta que el daño ya está hecho. En Health Watch Medical Clinic ofrecemos evaluación y manejo de la presión arterial para adultos y una evaluación apropiada para la edad de niños y adolescentes en Oklahoma City.
 
 Nuestro enfoque comienza con una evaluación completa de los factores que pueden contribuir a la presión arterial alta, incluidos los antecedentes médicos, los medicamentos, la alimentación, la actividad física, el estrés y las condiciones de salud subyacentes. Llame para confirmar la disponibilidad y los requisitos de la visita para las revisiones de presión arterial sin costo.
 
 Si necesita medicamento, su proveedor trabajará con usted para encontrar el tratamiento adecuado y dar seguimiento a su respuesta con el tiempo. También ofrecemos orientación sobre nutrición, actividad física, control de peso, reducción de sodio y otros cambios de estilo de vida que pueden ayudar a bajar la presión arterial y apoyar su plan de tratamiento.
 
-Participamos con SoonerCare y Medicare, aceptamos muchos planes comerciales y atendemos a pacientes de pago propio. Hay personal que habla español disponible.`,
+Participamos con SoonerCare y Medicare, aceptamos muchos planes comerciales y atendemos a pacientes de pago propio. Por lo general, contamos con personal que habla español.`,
     metaDescription:
       'Blood pressure and hypertension care in Oklahoma City, OK. Call to ask about free blood-pressure checks and coverage. (405) 949-1552.',
     metaDescriptionEs:
@@ -138,6 +140,10 @@ Participamos con SoonerCare y Medicare, aceptamos muchos planes comerciales y at
         q: 'When is high blood pressure an emergency?',
         a: 'If your blood pressure is higher than 180/120 mmHg, wait at least one minute and check it again. If it remains very high, contact a healthcare professional immediately. Call 911 if it is accompanied by chest pain, shortness of breath, weakness, numbness, vision changes, difficulty speaking, or other concerning symptoms.',
       },
+      {
+        q: 'Do you have Spanish-speaking staff?',
+        a: 'Spanish-speaking staff are usually available to help you communicate during your visit.',
+      },
     ],
     faqsEs: [
       {
@@ -162,7 +168,7 @@ Participamos con SoonerCare y Medicare, aceptamos muchos planes comerciales y at
       },
       {
         q: '¿Atienden en español?',
-        a: 'Sí. Hay personal que habla español disponible para ayudarle a comunicarse durante su visita.',
+        a: 'Por lo general, contamos con personal que habla español para ayudarle a comunicarse durante su visita.',
       },
     ],
     appointmentCta: {
@@ -348,7 +354,11 @@ Nuestro equipo bilingüe que habla inglés y español se compromete a ayudar a c
       },
       {
         q: "Do you have Spanish-speaking staff for women's health visits?",
-        a: 'Yes. Spanish-speaking staff are available to help patients understand their care and communicate comfortably during their visits.',
+        a: 'Spanish-speaking staff are usually available to help patients understand their care and communicate comfortably during their visits.',
+      },
+      {
+        q: 'Do I need health insurance for my annual exam?',
+        a: 'We welcome self-pay patients. We participate in SoonerCare and Medicare and accept many commercial plans. Please call to confirm whether we accept your plan.',
       },
     ],
     faqsEs: [
@@ -366,7 +376,7 @@ Nuestro equipo bilingüe que habla inglés y español se compromete a ayudar a c
       },
       {
         q: '¿Puedo recibir la consulta en español?',
-        a: 'Sí. Hay personal que habla español disponible para ayudarle a entender su atención y comunicarse cómodamente durante sus visitas.',
+        a: 'Por lo general, contamos con personal que habla español para ayudarle a entender su atención y comunicarse cómodamente durante sus visitas.',
       },
       {
         q: '¿Necesito seguro médico para el examen anual?',
@@ -494,7 +504,7 @@ Comuníquese con la clínica antes de su visita si sus registros de vacunación 
       },
       {
         q: 'Do you have Spanish-speaking staff for immigration exams?',
-        a: 'Yes. Spanish-speaking staff are available to help applicants understand the clinic’s examination process and required follow-up steps.',
+        a: 'Spanish-speaking staff are usually available to help applicants understand the clinic’s examination process and required follow-up steps.',
       },
       {
         q: 'When do I submit the I-693 to USCIS?',
@@ -540,7 +550,7 @@ Comuníquese con la clínica antes de su visita si sus registros de vacunación 
       },
       {
         q: '¿Necesito hablar inglés para hacer mi examen?',
-        a: 'No. Hay personal que habla español disponible para ayudar a los solicitantes a entender el proceso de examen de la clínica y los pasos de seguimiento requeridos.',
+        a: 'No. Por lo general, contamos con personal que habla español para ayudar a los solicitantes a entender el proceso de examen de la clínica y los pasos de seguimiento requeridos.',
       },
       {
         q: '¿Cuándo debo entregar el I-693 a USCIS?',
@@ -717,6 +727,10 @@ La vacunación ayuda a proteger a los niños de enfermedades graves y prevenible
           label: 'Oklahoma State Department of Health',
           href: 'https://oklahoma.gov/health/immunizations.html',
         },
+      },
+      {
+        q: 'Do I need insurance or a Social Security number to bring my child in?',
+        a: 'No. We see children regardless of immigration status and accept cash, SoonerCare and private insurance.',
       },
     ],
     faqsEs: [
@@ -966,6 +980,10 @@ Ya sea que necesite una vacuna estacional contra la influenza, un refuerzo de ru
         q: 'Can you review my vaccine record?',
         a: 'Yes. We can review your available immunization record, identify vaccines that may be missing or overdue, and discuss appropriate options based on your age, health history, and individual risk factors. Please bring any vaccination records you have.',
       },
+      {
+        q: 'Should I bring my vaccination record?',
+        a: 'Yes, if you have it. It helps us check which vaccines you have received and avoid unnecessary doses. If you do not have it, we can help you piece together your vaccination history.',
+      },
     ],
     faqsEs: [
       {
@@ -1006,14 +1024,14 @@ Telemedicine availability depends on the patient’s location, medical condition
 
 Once the clinic confirms your appointment, you can join through the Healow app or Patient Portal. The clinic must provide Patient Portal access before you can use it. For step-by-step instructions, see our [Telemedicine page](/telemedicine/). A smartphone, tablet, or computer with a camera and microphone may be needed.
 
-To request a telemedicine appointment, call us at (405) 949-1552.`,
+To request a telemedicine appointment, call us at **(405) 949-1552**. Spanish-speaking staff are usually available to help you communicate during your video visit.`,
     descriptionEs: `Las consultas por video pueden estar disponibles para atención establecida y otra atención apropiada cuando sean clínicamente adecuadas.
 
 La disponibilidad de telemedicina depende de la ubicación del paciente, su condición médica y de si es clínicamente necesario un examen en persona. Un proveedor determinará si una consulta por video es apropiada.
 
 Una vez que la clínica confirme su cita, puede conectarse mediante la aplicación Healow o el Portal del Paciente. La clínica debe proporcionarle acceso al portal antes de que pueda usarlo. Consulte las instrucciones en nuestra [página de Telemedicina](/es/telemedicina/). Es posible que necesite un teléfono, una tableta o una computadora con cámara y micrófono.
 
-Para solicitar una consulta de telemedicina, llámenos al **(405) 949-1552**. La disponibilidad depende de su ubicación, condición médica y de si es clínicamente necesario un examen en persona. Hay personal que habla español disponible para ayudarle a comunicarse durante su consulta.`,
+Para solicitar una consulta de telemedicina, llámenos al **(405) 949-1552**. Por lo general, contamos con personal que habla español para ayudarle a comunicarse durante su consulta.`,
     metaDescription:
       'Telemedicine availability in Oklahoma City, OK. Video visits may be available when clinically appropriate. Call (405) 949-1552.',
     metaDescriptionEs:
@@ -1040,6 +1058,10 @@ Para solicitar una consulta de telemedicina, llámenos al **(405) 949-1552**. La
         q: 'How do I schedule a telemedicine visit?',
         a: 'Call us at (405) 949-1552 to request a telemedicine appointment. A provider will determine whether a video visit is appropriate.',
       },
+      {
+        q: 'Can I have my video visit in Spanish?',
+        a: 'Spanish-speaking staff are usually available to help you communicate during your video visit.',
+      },
     ],
     faqsEs: [
       {
@@ -1060,7 +1082,7 @@ Para solicitar una consulta de telemedicina, llámenos al **(405) 949-1552**. La
       },
       {
         q: '¿Puedo tener la consulta en español?',
-        a: 'Hay personal que habla español disponible para ayudarle a comunicarse durante su consulta.',
+        a: 'Por lo general, contamos con personal que habla español para ayudarle a comunicarse durante su consulta.',
       },
     ],
     // Each language has a standalone landing page for this keyword. Pointing the

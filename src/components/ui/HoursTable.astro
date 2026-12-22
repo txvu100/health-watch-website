@@ -9,15 +9,15 @@ const { lang = 'en' } = Astro.props
 const t = useTranslations(lang)
 ---
 
-<table class="w-full text-sm">
+<table class="w-full text-base">
   <caption class="sr-only">{t.hoursTable.caption}</caption>
   <tbody>
     {CLINIC.hours.map((row) => {
       const note = lang === 'es' ? row.noteEs : row.note
       const isClosed = !row.open && !row.opens24 && note === (lang === 'es' ? 'Cerrado' : 'Closed')
       return (
-        <tr class="border-b border-neutral-100 last:border-0">
-          <td class="py-2.5 font-medium text-neutral-700 pr-6">{lang === 'es' ? row.dayEs : row.day}</td>
+        <tr class="border-b border-neutral-200 last:border-0">
+          <th scope="row" class="py-2.5 text-left font-medium text-neutral-700 pr-6">{lang === 'es' ? row.dayEs : row.day}</th>
           <td class="py-2.5 text-neutral-600 text-right">
             {note
               ? <span class={isClosed ? 'text-neutral-400' : 'text-secondary font-medium'}>{note}</span>

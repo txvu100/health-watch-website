@@ -100,9 +100,9 @@ onBeforeUnmount(() => {
         v-if="isOpen"
         ref="drawer"
         id="mobile-nav"
-        class="fixed top-0 right-0 bottom-0 w-72 bg-white z-50 xl:hidden shadow-2xl flex flex-col"
+        :aria-label="lang === 'es' ? 'Menú' : 'Menu'" class="fixed top-0 right-0 bottom-0 w-72 max-w-full overflow-auto bg-white z-50 xl:hidden shadow-2xl flex flex-col"
       >
-        <div class="flex items-center justify-between p-5 bg-navy">
+        <div class="flex items-center justify-between p-5 bg-primary">
           <span class="text-white font-display font-extrabold text-lg tracking-[-0.4px]">Health Watch</span>
           <button
             @click="close"
@@ -115,7 +115,7 @@ onBeforeUnmount(() => {
           </button>
         </div>
 
-        <ul class="flex-1 overflow-y-auto py-4">
+        <ul class="flex-1 py-4">
           <li v-for="item in navItems" :key="item.href">
             <a
               :href="item.href"
@@ -132,14 +132,14 @@ onBeforeUnmount(() => {
           <a
             :href="route('contact', props.lang)"
             @click="close"
-            class="block w-full text-center bg-secondary hover:bg-secondary-dark text-white font-bold py-3 rounded-full shadow-cta transition-colors"
+            class="block w-full text-center bg-primary hover:bg-primary-dark text-white font-bold py-3 rounded-md transition-colors"
           >
             {{ t.nav.bookAppointment }}
           </a>
           <a
             :href="CLINIC.patientPortalUrl"
             @click="close"
-            class="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-center text-base font-bold text-white shadow-card-hover transition-colors hover:bg-primary-dark"
+            class="flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-center text-base font-bold text-white transition-colors hover:bg-primary-dark"
           >
             <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <circle cx="12" cy="8" r="3.5" />
@@ -149,7 +149,7 @@ onBeforeUnmount(() => {
           </a>
           <a
             :href="`tel:${CLINIC.phoneE164}`"
-            class="block w-full text-center border-2 border-neutral-200 text-primary hover:bg-lavender font-bold py-3 rounded-full transition-colors"
+            class="block w-full text-center border-2 border-neutral-200 text-primary hover:bg-mist font-bold py-3 rounded-md transition-colors"
           >
             {{ t.nav.callUs }} {{ CLINIC.phone }}
           </a>

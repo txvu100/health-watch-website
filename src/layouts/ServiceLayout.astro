@@ -18,6 +18,9 @@ const { service, lang = 'en' } = Astro.props
 const t = useTranslations(lang)
 
 const title = serviceTitle(service, lang)
+const description = lang === 'es' ? service.descriptionEs : service.description
+const serviceItems = lang === 'es' ? service.serviceItemsEs : service.serviceItems
+const serviceItemsHeading = lang === 'es' ? service.serviceItemsHeadingEs : service.serviceItemsHeading
 const summary = lang === 'es' ? service.shortDescriptionEs : service.shortDescription
 const metaDescription = lang === 'es' ? service.metaDescriptionEs : service.metaDescription
 const faqs = lang === 'es' ? service.faqsEs : service.faqs
@@ -95,72 +98,53 @@ const schemas = [serviceSchema, breadcrumbSchema, ...(faqSchema ? [faqSchema] : 
   lang={lang}
   esPath={isCanonicalSelf && lang === 'en' ? `/servicios/${service.slugEs}` : undefined}
   enPath={isCanonicalSelf && lang === 'es' ? `/services/${service.slug}` : undefined}
+  switchPath={lang === 'en' ? `/servicios/${service.slugEs}/` : `/services/${service.slug}/`}
   schemas={schemas}
 >
-  <!-- Hero: alternating detail block -->
-  <section class="relative overflow-hidden" style="background:linear-gradient(180deg,#FFFFFF 0%,#F3F0FB 100%)">
-    <div class="container py-14 lg:py-20">
-      <nav aria-label={t.breadcrumb.label} class="text-[13px] font-bold text-[#9089B8] mb-6">
-        <a href={route('home', lang)} class="hover:text-primary">{t.breadcrumb.home}</a>
+  <section class="intro">
+    <div class="site-width pt-8 pb-14">
+      <nav aria-label={t.breadcrumb.label} class="text-base text-neutral-600 mb-9">
+        <a href={route('home', lang)} class="hover:underline">{t.breadcrumb.home}</a>
         <span aria-hidden="true"> / </span>
-        <a href={route('services', lang)} class="hover:text-primary">{t.breadcrumb.services}</a>
+        <a href={route('services', lang)} class="hover:underline">{t.breadcrumb.services}</a>
         <span aria-hidden="true"> / </span>
         <span aria-current="page">{title}</span>
       </nav>
-      <ServiceDetailBlock service={service} lang={lang} />
+      <ServiceDetailBlock {service} {lang} />
     </div>
   </section>
-
-  <!-- Main content -->
-  <section class="py-14 lg:py-20">
-    <div class="container">
-      <div class="max-w-3xl">
-        <!-- Service description (passed as slot) -->
-        <div class="prose prose-lg max-w-none text-neutral-600 leading-relaxed space-y-4">
-          <slot />
-        </div>
-
-        <!-- Why Choose Us callout -->
-        <div class="mt-10 rounded-2xl bg-lavender p-6 lg:p-8">
-          <h2 class="text-xl font-display font-extrabold text-neutral-900 mb-3">{whyHeading}</h2>
-          <ul class="space-y-2 text-neutral-600">
-            {whyPoints.map((item) => (
-              <li class="flex items-start gap-3">
-                <svg class="w-5 h-5 text-secondary mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+  <section class="section site-width grid lg:grid-cols-[1.9fr_1fr] gap-10 lg:gap-20 items-start">
+    <div class="reading">
+      {description.split('\n\n').filter(Boolean).map((para) => (
+        <p set:html={para.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((\/(?:es\/)?telemedicin[ae]\/)\)/g, '<a href="$2">$1</a>')} />
+      ))}
+      {serviceItems && serviceItems.length > 0 && (
+        <>
+          {serviceItemsHeading && <h2>{serviceItemsHeading}</h2>}
+          <ul>{serviceItems.map(item => <li>{item}</li>)}</ul>
+        </>
+      )}
     </div>
+    <aside class="border-t-2 border-primary pt-5">
+      <h2 class="text-2xl mb-5">{whyHeading}</h2>
+      <ul class="points text-neutral-600">{whyPoints.map(item => <li>{item}</li>)}</ul>
+    </aside>
   </section>
-
-  <!-- FAQ -->
   {faqs.length > 0 && (
-    <section class="py-14 lg:py-20 border-t border-neutral-200">
-      <div class="container max-w-3xl">
-        <h2 class="text-2xl lg:text-3xl font-display font-extrabold tracking-[-0.5px] text-neutral-900 mb-8">
-          {t.faq.heading}
-        </h2>
-        <FAQ faqs={faqs} />
+    <section class="border-y border-neutral-200 bg-ivory">
+      <div class="section site-width split">
+        <h2>{t.faq.heading}</h2>
+        <FAQ {faqs} />
       </div>
     </section>
   )}
-
-  <!-- Related services -->
   {relatedServices.length > 0 && (
-    <section class="py-14 lg:py-20">
-      <div class="container">
-        <h2 class="text-2xl font-display font-extrabold text-neutral-900 mb-8">{t.services.related}</h2>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {relatedServices.map((s) => <ServiceCard service={s} lang={lang} />)}
-        </div>
+    <section class="site-width section">
+      <h2 class="mb-8">{t.services.related}</h2>
+      <div class="grid md:grid-cols-2 gap-x-12">
+        {relatedServices.map(s => <ServiceCard service={s} {lang} />)}
       </div>
     </section>
   )}
-
-  <CallToAction lang={lang} />
+  <CallToAction {lang} />
 </BaseLayout>

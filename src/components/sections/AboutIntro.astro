@@ -1,0 +1,53 @@
+---
+import ClinicPhoto from '../ui/ClinicPhoto.astro'
+import { route } from '../../data/routes'
+import { type Lang } from '../../data/translations'
+
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const content = lang === 'es'
+  ? {
+      label: 'Sobre Health Watch Medical Clinic',
+      heading: 'Cuidamos la salud de toda su familia en cada etapa de la vida.',
+      paragraphs: [
+        'Health Watch Medical Clinic está en Oklahoma City. Tratamos enfermedades agudas, damos seguimiento a las afecciones crónicas y ofrecemos servicios de atención preventiva.',
+        'Nuestro objetivo es ayudarle a mantenerse saludable, atender sus inquietudes y ayudarle a tomar decisiones informadas sobre su atención médica. Escuchamos a nuestros pacientes y los apoyamos a ellos y a sus familias en cada paso.',
+        'Aceptamos pagos en efectivo, Medicaid, Medicare y la mayoría de los planes de salud comerciales.',
+        'Respetamos la cultura de cada paciente. Por lo general, contamos con personal que habla español.',
+      ],
+    }
+  : {
+      label: 'About Health Watch Medical Clinic',
+      heading: "Care for your entire family's health, every step of the way.",
+      paragraphs: [
+        'Health Watch Medical Clinic is located in Oklahoma City. We provide care for acute illnesses, ongoing management of chronic conditions, and preventive care services.',
+        'Our goal is to help patients stay healthy, address their health concerns, and help them make informed decisions about their health care. We focus on listening to our patients and supporting them and their families every step of the way.',
+        'We accept cash payments, Medicaid, Medicare, and most commercial health plans.',
+        'Our practice is culturally sensitive. We usually have Spanish-speaking staff.',
+      ],
+    }
+---
+
+<section class="intro">
+  <div class="site-width section grid lg:grid-cols-2 gap-10 xl:gap-16 items-center">
+    <div>
+      <p class="eyebrow mb-5">{content.label}</p>
+      <h1 class="mb-6">{content.heading}</h1>
+      <div class="reading">
+        {content.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+    <div>
+      <ClinicPhoto {lang} />
+      <div class="mt-6">
+        <h2 class="text-2xl mb-2">{lang === 'es' ? 'Opciones de cobertura' : 'Coverage options'}</h2>
+        <p class="text-neutral-600">
+          {lang === 'es'
+            ? 'SoonerCare, Medicare, muchos planes comerciales y pago por cuenta propia. Llame para confirmar nuestra participación y su cobertura.'
+            : 'SoonerCare, Medicare, many commercial plans, and self-pay. Call to confirm participation and coverage.'}
+        </p>
+        <a class="link mt-2" href={route('home',lang) + (lang === 'es' ? '#seguros' : '#insurance')}>{lang === 'es' ? 'Ver seguros' : 'View insurance plans'} →</a>
+      </div>
+    </div>
+  </div>
+</section>

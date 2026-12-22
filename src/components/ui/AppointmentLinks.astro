@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro'
+import { CLINIC } from '../../data/clinic'
+import { route } from '../../data/routes'
+import { useTranslations, type Lang } from '../../data/translations'
+interface Props { lang: Lang; label?: string; notice?: string; helper?: string }
+const { lang, label, notice, helper } = Astro.props
+const t = useTranslations(lang)
+---
+<div>
+  <div class="flex items-center flex-wrap gap-x-7 gap-y-4">
+    <a href={route('contact',lang)} class="action"><Icon name="calendar" />{label ?? t.nav.bookAppointment}</a>
+    <a href={`tel:${CLINIC.phoneE164}`} class="link"><Icon name="phone" size={19} />{CLINIC.phone}</a>
+  </div>
+  {helper && <p class="mt-4 text-base">{helper}</p>}
+  <p class="text-[15px] leading-snug text-neutral-600 mt-4 max-w-md">{notice ?? t.appointmentNotice}</p>
+</div>

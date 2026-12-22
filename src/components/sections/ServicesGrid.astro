@@ -3,43 +3,17 @@ import ServiceCard from '../ui/ServiceCard.astro'
 import { SERVICES } from '../../data/services'
 import { route } from '../../data/routes'
 
-interface Props {
-  lang?: 'en' | 'es'
-  limit?: number
-  showViewAll?: boolean
-}
-const { lang = 'en', limit, showViewAll = true } = Astro.props
-const displayServices = limit ? SERVICES.slice(0, limit) : SERVICES
-
-const heading = lang === 'es' ? 'Nuestros Servicios' : 'Our Services'
-const subheading = lang === 'es'
-  ? 'Medicina familiar integral para cada etapa de la vida'
-  : 'Comprehensive family medicine for every stage of life'
-const viewAllLabel = lang === 'es' ? 'Ver todos los servicios →' : 'View all services →'
+interface Props { lang?: 'en' | 'es'; preview?: boolean }
+const { lang = 'en', preview = false } = Astro.props
+const es = lang === 'es'
+const Heading = preview ? 'h2' : 'h1'
 ---
-
-<section class="py-16 lg:py-24">
-  <div class="container">
-    <div class="text-center max-w-2xl mx-auto mb-12">
-      <h2 class="text-3xl lg:text-4xl font-display font-extrabold tracking-[-0.8px] text-neutral-900 mb-4 text-balance">{heading}</h2>
-      <p class="text-neutral-600 text-lg">{subheading}</p>
-    </div>
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-[22px]">
-      {displayServices.map((service) => (
-        <ServiceCard service={service} lang={lang} />
-      ))}
-    </div>
-
-    {showViewAll && limit && SERVICES.length > limit && (
-      <div class="text-center mt-10">
-        <a
-          href={route('services', lang)}
-          class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3.5 rounded-full transition-colors shadow-card-hover"
-        >
-          {viewAllLabel}
-        </a>
-      </div>
-    )}
+<section class="section site-width">
+  <div class="flex flex-wrap items-baseline justify-between gap-4 mb-8">
+    <Heading>{es ? 'Nuestros Servicios' : 'Our Services'}</Heading>
+    {preview && <a class="link" href={route('services',lang)}>{es ? 'Ver todos los servicios' : 'View all services'} →</a>}
+  </div>
+  <div class="grid md:grid-cols-2 gap-x-14">
+    {SERVICES.map(service => <ServiceCard {service} {lang} headingTag={preview ? 'h3' : 'h2'} detailed={!preview} />)}
   </div>
 </section>

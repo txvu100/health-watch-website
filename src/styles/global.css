@@ -1,102 +1,58 @@
 @import "tailwindcss";
-
-/* Self-hosted, replacing the render-blocking fonts.googleapis.com request.
-   Ships one variable woff2 (weights 200-800) scoped to the Latin subset —
-   the only script this site renders (English + Spanish, both fall inside
-   Basic Latin + Latin-1 Supplement). unicode-range means the browser never
-   fetches the package's other-script subsets (Cyrillic, Greek, etc.). */
-@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource-variable/source-serif-4/wght.css";
+@import "@fontsource-variable/source-sans-3/wght.css";
 
 @theme {
-  /* Brand colors — HealthWatch indigo/rose identity */
-  --color-primary: #2F4BC7;
-  --color-primary-light: #4F63D6;
-  --color-primary-dark: #23399E;
-  --color-secondary: #F0444D;
-  --color-secondary-dark: #E52F3D;
-
-  /* Neutral palette — indigo-tinted grays */
-  --color-neutral-50: #F4F6FA;
-  --color-neutral-100: #F1EEF8;
-  --color-neutral-200: #EEEBF6;
-  --color-neutral-400: #9089B8;
-  --color-neutral-600: #5A5F7B;
-  --color-neutral-700: #4A4F6B;
-  --color-neutral-900: #2A2A63;
-
-  /* Navy — dark surface (utility bar, footer, mission band) */
-  --color-navy: #2A2A63;
-
-  /* Surface tints */
-  --color-lavender: #EDE9F6;
-  --color-lavender-light: #F8F6FD;
-  --color-rose-tint: #FDEBEC;
-
-  /* Fonts */
-  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
-  --font-display: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
-
-  /* Container */
-  --container-max: 75rem;
+  --font-sans: 'Source Sans 3 Variable', system-ui, sans-serif;
+  --font-display: 'Source Serif 4 Variable', Georgia, serif;
+  --color-navy: #20344a;
+  --color-primary: #1565c0;
+  --color-primary-dark: #173e68;
+  --color-secondary: #a5373d;
+  --color-accent: #d6494f;
+  --color-ivory: #faf9f6;
+  --color-mist: #eef3f5;
+  --color-neutral-50: #faf9f6;
+  --color-neutral-100: #e7ebed;
+  --color-neutral-200: #d4dce0;
+  --color-neutral-400: #5c6c7a;
+  --color-neutral-600: #475a69;
+  --color-neutral-700: #354a5c;
+  --color-neutral-900: #20344a;
 }
-
 @layer base {
-  html {
-    font-family: var(--font-sans);
-    color: var(--color-neutral-900);
-    scroll-behavior: smooth;
-  }
-
-  body {
-    font-size: 16px;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    line-height: 1.15;
-  }
-
-  img {
-    max-width: 100%;
-    height: auto;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
+  html { color:var(--color-navy); scroll-padding-top:7rem; }
+  body { font-size:1.125rem; line-height:1.58; }
+  h1,h2,h3,h4 { font-family:var(--font-display); font-weight:600; line-height:1.15; letter-spacing:-.026em; text-wrap:balance; }
+  h1 { font-size:clamp(2.25rem,4vw,3.5rem); line-height:1.08; }
+  h2 { font-size:clamp(1.85rem,3vw,2.65rem); }
+  h3 { font-size:1.45rem; }
+  main { overflow-wrap:anywhere; }
+  button,summary { cursor:pointer; }
+  a { text-underline-offset:.2em; transition:color .18s,background-color .18s; }
+  :focus-visible { outline:3px solid var(--color-primary); outline-offset:4px; box-shadow:0 0 0 4px white; }
+  @media(prefers-reduced-motion:reduce) { *,*::after,*::before { transition:none !important; } }
 }
-
-@layer utilities {
-  .container {
-    max-width: var(--container-max);
-    margin-inline: auto;
-    padding-inline: 1.25rem;
-  }
-
-  @media (min-width: 640px) {
-    .container {
-      padding-inline: 1.5rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .container {
-      padding-inline: 2rem;
-    }
-  }
-
-  .shadow-card {
-    box-shadow: 0 1px 3px rgba(20, 30, 60, 0.05);
-  }
-
-  .shadow-card-hover {
-    box-shadow: 0 18px 38px rgba(47, 75, 199, 0.12);
-  }
-
-  .shadow-cta {
-    box-shadow: 0 12px 28px rgba(240, 68, 77, 0.35);
-  }
+@layer components {
+  .site-width { width:min(100% - 2.5rem, 75rem); margin-inline:auto; }
+  @media(min-width:48rem) { .site-width { width:min(100% - 6rem, 75rem); } }
+  .section { padding-block:clamp(2.75rem,5.5vw,5rem); }
+  .intro { background:var(--color-ivory); border-bottom:1px solid var(--color-neutral-200); }
+  .lead { font-size:clamp(1.15rem,1.55vw,1.32rem); line-height:1.5; color:var(--color-neutral-600); }
+  .eyebrow { display:flex; align-items:center; gap:.8rem; font:650 .84rem/1.4 var(--font-sans); letter-spacing:.13em; text-transform:uppercase; color:var(--color-primary); }
+  .eyebrow::before { content:''; width:2rem; height:2px; background:var(--color-accent); flex:none; }
+  .action { display:inline-flex; align-items:center; justify-content:center; text-align:center; gap:.6rem; padding:.85rem 1.4rem; font-size:1.1rem; line-height:1.25; font-weight:600; background:var(--color-primary); color:white; border-radius:6px; }
+  .action:hover { background:var(--color-primary-dark); }
+  .link { display:inline-flex; align-items:center; gap:.5rem; color:var(--color-primary); font-weight:600; }
+  .link:hover, .reading a { text-decoration:underline; }
+  .reading { line-height:1.7; color:var(--color-neutral-600); }
+  .reading > * + * { margin-top:1.15rem; }
+  .reading h2 { margin-top:2.1rem; font-size:clamp(1.5rem,2.2vw,1.95rem); color:var(--color-navy); }
+  .reading a { color:var(--color-primary); }
+  .reading ul,.points { list-style:disc; padding-inline-start:1.25rem; }
+  .reading li + li,.points li + li { margin-top:.5rem; }
+  li::marker { color:var(--color-primary); }
+  .note { padding:1.25rem 1.5rem; background:var(--color-mist); border-left:3px solid var(--color-primary); }
+  .split { display:grid; gap:2rem; }
+  @media(min-width:56rem) { .split { grid-template-columns:minmax(0, 1fr) minmax(0,1.65fr); gap:clamp(3rem,6vw,6rem); } }
 }

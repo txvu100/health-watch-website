@@ -20,8 +20,9 @@ const clipId = `hw-disc-${randomUUID().slice(0, 8)}`
     width={size}
     height={size}
     viewBox="0 0 200 200"
-    role="img"
-    aria-label={`${CLINIC.name} emblem`}
+    aria-hidden={withWordmark ? 'true' : undefined}
+    role={withWordmark ? undefined : 'img'}
+    aria-label={withWordmark ? undefined : CLINIC.name}
     focusable="false"
     class="shrink-0"
   >
@@ -41,9 +42,9 @@ const clipId = `hw-disc-${randomUUID().slice(0, 8)}`
     </g>
   </svg>
   {withWordmark && (
-    <span class="hidden xl:inline font-display font-extrabold tracking-[-0.6px]" style={`font-size:${Math.round(size * 0.42)}px`}>
-      <span class:list={[dark ? 'text-white' : 'text-primary']}>Health Watch Medical Clinic</span>
+    <span class:list={['grid gap-1 leading-none', dark ? 'text-white' : 'text-navy']}>
+      <span class="font-display font-semibold text-[24px] lg:text-[27px] tracking-[-.04em]">Health Watch</span>
+      <span class="text-[11px] lg:text-xs font-semibold uppercase tracking-[.18em]">Medical Clinic</span>
     </span>
-    <span class="xl:hidden sr-only">{CLINIC.name}</span>
   )}
 </span>

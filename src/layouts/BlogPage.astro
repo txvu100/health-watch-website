@@ -1,0 +1,89 @@
+---
+import BaseLayout from './BaseLayout.astro'
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro'
+import ClinicPhoto from '../components/ui/ClinicPhoto.astro'
+import { posts, postHref, type BlogPost } from '../data/blog'
+import { CLINIC } from '../data/clinic'
+import { route } from '../data/routes'
+import { useTranslations, type Lang } from '../data/translations'
+
+interface Props { lang: Lang; post?: BlogPost }
+const { lang, post } = Astro.props
+const t = useTranslations(lang)
+const es = lang === 'es'
+const article = post?.[lang]
+const path = (locale: Lang) => post ? postHref(post, locale) : route('blog', locale)
+const canonical = CLINIC.siteUrl + path(lang)
+const title = article?.title ?? (es ? 'Blog de Health Watch Medical Clinic' : 'Health Watch Medical Clinic Blog')
+const description = article?.summary ?? (es
+  ? 'Información práctica para planificar sus visitas a nuestra clínica de medicina familiar en Oklahoma City.'
+  : 'Practical guides for families planning a visit to our Oklahoma City clinic.')
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': article ? 'BlogPosting' : 'Blog',
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: lang,
+  publisher: { '@id': `${CLINIC.siteUrl}/#clinic` },
+  ...(article
+    ? { headline: title, isPartOf: { '@id': CLINIC.siteUrl + route('blog', lang) } }
+    : { '@id': canonical, blogPost: posts.map((item) => ({ '@type': 'BlogPosting', headline: item[lang].title, url: CLINIC.siteUrl + postHref(item, lang) })) }),
+}
+---
+
+<BaseLayout
+  {lang}
+  {title}
+  {description}
+  {canonical}
+  enPath={path('en')}
+  esPath={path('es').replace(/^\/es/, '')}
+  schemas={[schema]}
+>
+  <div class="intro">
+    <div class="site-width py-10 lg:py-16">
+      <Breadcrumbs items={[
+        { label: t.nav.home, href: route('home', lang) },
+        { label: t.nav.blog, href: article ? route('blog', lang) : undefined },
+        ...(article ? [{ label: title }] : []),
+      ]} />
+      <h1 class="mt-6">{title}</h1>
+      <p class="lead mt-4 max-w-2xl">{description}</p>
+    </div>
+  </div>
+  {article ? (
+    <article class="site-width py-12 lg:py-16">
+      <div class="max-w-3xl mx-auto space-y-9">
+        {article.sections.map(({ heading, text }) => (
+          <section>
+            <h2 class="text-2xl mb-3">{heading}</h2>
+            <p class="text-lg leading-relaxed text-neutral-600">{text}</p>
+          </section>
+        ))}
+        <div class="flex flex-wrap gap-5 border-t border-neutral-200 pt-7 font-semibold text-primary">
+          <a class="hover:underline" href={route('services',lang)}>{es ? 'Nuestros servicios' : 'Our services'}</a>
+          <a class="hover:underline" href={route('contact', lang)}>{es ? 'Horario y ubicación' : 'Clinic hours and directions'}</a>
+          <a class="hover:underline" href={`tel:${CLINIC.phoneE164}`}>{es ? 'Llame al' : 'Call'} {CLINIC.phone}</a>
+        </div>
+      </div>
+    </article>
+  ) : (
+    <div class="site-width py-12 lg:py-16 space-y-10">
+      {posts.map((item, index) => (
+        <article class="grid md:grid-cols-[2fr_3fr] items-center gap-8 lg:gap-14">
+          {index === 0 && <ClinicPhoto lang={lang} />}
+          <div class:list={['max-w-xl', index > 0 && 'md:col-span-2']}>
+            <h2 class="text-4xl">
+              <a class="hover:text-primary" href={postHref(item, lang)}>{item[lang].title}</a>
+            </h2>
+            <p class="my-5 text-lg leading-relaxed text-neutral-600">{item[lang].summary}</p>
+            <a class="link" href={postHref(item, lang)}>
+              {es ? 'Leer artículo' : 'Read article'} →<span class="sr-only"> — {item[lang].title}</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  )}
+</BaseLayout>

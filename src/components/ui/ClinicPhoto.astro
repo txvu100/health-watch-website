@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets'
+import clinicExterior from '../../assets/images/clinic-exterior.png'
+import { CLINIC } from '../../data/clinic'
+import type { Lang } from '../../data/translations'
+
+interface Props { lang: Lang }
+const { lang } = Astro.props
+---
+<Image
+  src={clinicExterior}
+  alt={lang === 'es'
+    ? `Fachada de ${CLINIC.name} en ${CLINIC.address.full}`
+    : `${CLINIC.name} exterior at ${CLINIC.address.full}`}
+  widths={[400, 560, 760, 1140, 1536]}
+  sizes="(min-width: 1300px) 600px, (min-width: 1024px) 46vw, 94vw"
+  class="w-full aspect-[3/2] lg:aspect-[5/4] object-cover rounded-md"
+  loading="eager"
+  fetchpriority="high"
+/>

@@ -9,7 +9,7 @@ export const ROUTE_PAIRS = {
   home: { en: '/', es: '/es/' },
   about: { en: '/about/', es: '/es/nosotros/' },
   services: { en: '/services/', es: '/es/servicios/' },
-  insurance: { en: '/insurance/', es: '/es/seguros/' },
+  blog: { en: '/blog/', es: '/es/blog/' },
   telemedicine: { en: '/telemedicine/', es: '/es/telemedicina/' },
   contact: { en: '/contact/', es: '/es/contacto/' },
   privacy: { en: '/privacy/', es: '/es/privacidad/' },
@@ -36,4 +36,4 @@ export function enPathFor(key: RouteKey): string {
 }
 
 /** Nav order shared by the header, the mobile menu, and the footer. */
-export const NAV_KEYS: RouteKey[] = ['home', 'about', 'services', 'insurance', 'telemedicine', 'contact']
+export const NAV_KEYS: RouteKey[] = ['home', 'about', 'services', 'blog', 'telemedicine', 'contact']

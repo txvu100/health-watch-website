@@ -22,6 +22,10 @@ for (const [name, value] of headers) {
 }
 
 const redirects = [
+  ['/insurance', '/#insurance'],
+  ['/insurance/', '/#insurance'],
+  ['/es/seguros', '/es/#seguros'],
+  ['/es/seguros/', '/es/#seguros'],
   ['/services-2', '/services/'],
   ['/services-2/', '/services/'],
   ['/blood-pressure-management-and-checkup-in-oklahoma-city', '/services/blood-pressure-management/'],

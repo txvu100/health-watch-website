@@ -1,69 +1,32 @@
 ---
 import { CLINIC } from '../../data/clinic'
 import { useTranslations, type Lang } from '../../data/translations'
-
-interface Props {
-  lang?: Lang
-  esPath?: string
-  enPath?: string
-}
+import Icon from '../ui/Icon.astro'
+interface Props { lang?: Lang; esPath?: string; enPath?: string }
 const { lang = 'en', esPath, enPath } = Astro.props
 const t = useTranslations(lang)
-
-// Trailing slashes throughout: these are real links, and the site serves
-// directory URLs, so a slash-stripped href would cost every switch a 301.
-const withSlash = (p: string) => (p.endsWith('/') ? p : `${p}/`)
-const currentPath = withSlash(Astro.url.pathname)
-
-// Switch to the actual counterpart page rather than dumping the visitor on the
-// other locale's homepage. Falls back to the locale root when no twin exists.
-const enHref = lang === 'en' ? currentPath : withSlash(enPath || '/')
-const esHref =
-  lang === 'es' ? currentPath : esPath ? withSlash(`/es${esPath === '/' ? '' : esPath}`) : '/es/'
+const withSlash = (path: string) => path.endsWith('/') ? path : path + '/'
+const current = Astro.url.pathname
+const bilingual = !esPath && !enPath
+const enHref = bilingual ? '#english' : lang === 'en' ? current : withSlash(enPath || '/')
+const esHref = bilingual ? '#espanol' : lang === 'es' ? current : withSlash('/es' + esPath)
 ---
-
-<div class="bg-navy text-white/80">
-  <div class="container flex items-center justify-between gap-2 sm:gap-4 py-1.5 sm:py-2 text-[11px] sm:text-[13px] font-semibold">
-    <!-- Below ~360px the label truncates to nonsense next to the phone number,
-         which is the bar's more valuable item; drop the label instead. -->
-    <div class="hidden min-[360px]:flex items-center gap-1.5 sm:gap-2 min-w-0">
-      <svg width="14" height="14" class="shrink-0 sm:w-[15px] sm:h-[15px]" viewBox="0 0 24 24" fill="none" stroke="#F0444D" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
-        <circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.6 2.7 2.6 15.3 0 18"></path><path d="M12 3c-2.6 2.7-2.6 15.3 0 18"></path>
-      </svg>
-      <span class="tracking-[0.4px] truncate">{t.utility.otherLanguage}</span>
+<div class="bg-primary text-white text-sm sm:text-[15px]">
+  <div class="site-width flex items-center justify-between gap-3 py-2">
+    <div class="hidden md:flex items-center gap-6">
+      <a href={`tel:${CLINIC.phoneE164}`} class="flex items-center gap-2 hover:underline"><Icon name="phone" size={16} />{CLINIC.phone}</a>
+      <a href={CLINIC.mapsDirectionsUrl} class="hidden lg:flex items-center gap-2 hover:underline"><Icon name="location" size={16} />{CLINIC.address.full}</a>
     </div>
-
-    <div class="flex items-center gap-2.5 sm:gap-4 shrink-0">
-      <a href={`tel:${CLINIC.phoneE164}`} class="flex items-center gap-1 sm:gap-1.5 whitespace-nowrap text-white hover:opacity-80 transition-opacity">
-        <svg width="13" height="13" class="shrink-0 sm:w-[14px] sm:h-[14px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path>
-        </svg>
-        {CLINIC.phoneDisplay}
-      </a>
-      <div class="hidden sm:flex items-center gap-3">
-        <a href={CLINIC.social.facebook} target="_blank" rel="noopener" aria-label="Facebook" class="hover:text-white transition-colors flex">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 8.5h2.5V5h-2.6C11 5 9.7 6.8 9.7 9v1.6H7.5V14h2.2v7h3.4v-7h2.4l.4-3.4h-2.8V9.2c0-.5.3-.7.9-.7z"></path></svg>
-        </a>
-        <a href={CLINIC.social.instagram} target="_blank" rel="noopener" aria-label="Instagram" class="hover:text-white transition-colors flex">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle></svg>
-        </a>
-      </div>
-      <nav class="flex items-center bg-white/10 rounded-full p-[2px] sm:p-[3px] shrink-0" aria-label={lang === 'es' ? 'Cambiar idioma' : 'Change language'}>
-        <a
-          href={enHref}
-          hreflang="en"
-          lang="en"
-          aria-current={lang === 'en' ? 'true' : undefined}
-          class:list={['font-extrabold text-[11px] sm:text-[12px] tracking-[0.5px] px-2 sm:px-[11px] py-0.5 sm:py-1 rounded-full transition-colors', lang === 'en' ? 'bg-white text-navy' : 'text-white/70 hover:text-white']}
-        >EN<span class="sr-only"> — English</span></a>
-        <a
-          href={esHref}
-          hreflang="es"
-          lang="es"
-          aria-current={lang === 'es' ? 'true' : undefined}
-          class:list={['font-extrabold text-[11px] sm:text-[12px] tracking-[0.5px] px-2 sm:px-[11px] py-0.5 sm:py-1 rounded-full transition-colors', lang === 'es' ? 'bg-white text-navy' : 'text-white/70 hover:text-white']}
-        >ES<span class="sr-only"> — Español</span></a>
+    <div class="flex items-center justify-between gap-4 md:gap-7 w-full md:w-auto">
+      <nav class="flex items-center gap-2.5" aria-label={lang === 'es' ? 'Cambiar idioma' : 'Change language'}>
+        <a href={enHref} hreflang="en" lang="en" aria-current={!bilingual && lang === 'en' ? 'true' : undefined} class="hover:underline aria-current:font-bold">English</a>
+        <span class="text-white/50" aria-hidden="true">/</span>
+        <a href={esHref} hreflang="es" lang="es" aria-current={!bilingual && lang === 'es' ? 'true' : undefined} class="hover:underline aria-current:font-bold">Español</a>
       </nav>
+      <a href={CLINIC.patientPortalUrl} class="hidden sm:flex items-center gap-1.5 font-semibold hover:underline">
+        <Icon name="user" size={16} />{t.nav.patientPortalSignIn}<Icon name="external" size={15} />
+      </a>
+      <a href={CLINIC.patientPortalUrl} class="sm:hidden flex items-center gap-1 font-semibold"><Icon name="user" size={15} />{t.nav.patientPortal}</a>
     </div>
   </div>
 </div>

@@ -34,17 +34,6 @@ const breadcrumbSchema = {
   enPath="/services"
   schemas={[breadcrumbSchema, itemListSchema]}
 >
-  <section class="relative overflow-hidden" style="background:linear-gradient(180deg,#FFFFFF 0%,#F3F0FB 100%)">
-    <div class="container max-w-2xl py-14 lg:py-20">
-      <div class="inline-flex items-center gap-2 mb-4">
-        <span class="w-[7px] h-[7px] rounded-full bg-secondary"></span>
-        <span class="text-[13px] font-extrabold tracking-[1.8px] uppercase text-[#8983B8]">Nuestros servicios</span>
-      </div>
-      <h1 class="text-[32px] sm:text-[38px] lg:text-[47px] font-display font-extrabold tracking-[-1.2px] text-neutral-900 mb-4">Atención para cada etapa de la vida familiar</h1>
-      <p class="text-lg leading-[1.7] font-medium text-neutral-600">Medicina familiar integral para cada etapa de la vida — todo en un solo lugar en Oklahoma City.</p>
-    </div>
-  </section>
-
-  <ServicesGrid lang="es" showViewAll={false} />
+  <ServicesGrid lang="es" />
   <CallToAction lang="es" />
 </SpanishLayout>

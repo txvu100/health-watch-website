@@ -28,8 +28,9 @@ const {
   schemas = [],
   esPath,
   enPath,
-  noindex = false,
+  noindex: pageNoindex = false,
 } = Astro.props
+const noindex = pageNoindex || import.meta.env.PUBLIC_SITE_PREVIEW === 'true'
 
 // Pages already naming the brand are left alone. The suffix deliberately omits
 // "Oklahoma City" — nearly every page title already carries the city, and
@@ -127,7 +128,7 @@ const allSchemas = [clinicSchema, websiteSchema, ...schemas]
 <meta name="ICBM" content={`${CLINIC.geo.lat}, ${CLINIC.geo.lng}`} />
 
 <!-- Open Graph -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={schemas.some((schema) => schema['@type'] === 'BlogPosting') ? 'article' : 'website'} />
 <meta property="og:site_name" content={CLINIC.name} />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={description} />

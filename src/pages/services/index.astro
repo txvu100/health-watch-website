@@ -35,18 +35,7 @@ const breadcrumbSchema = {
   esPath="/servicios"
   schemas={[breadcrumbSchema, itemListSchema]}
 >
-  <section class="relative overflow-hidden" style="background:linear-gradient(180deg,#FFFFFF 0%,#F3F0FB 100%)">
-    <div class="container max-w-2xl py-14 lg:py-20">
-      <div class="inline-flex items-center gap-2 mb-4">
-        <span class="w-[7px] h-[7px] rounded-full bg-secondary"></span>
-        <span class="text-[13px] font-extrabold tracking-[1.8px] uppercase text-[#8983B8]">Our services</span>
-      </div>
-      <h1 class="text-[32px] sm:text-[38px] lg:text-[47px] font-display font-extrabold tracking-[-1.2px] text-neutral-900 mb-4">Care for every stage of family life</h1>
-      <p class="text-lg leading-[1.7] font-medium text-neutral-600">Comprehensive family medicine for every stage of life — all under one roof in Oklahoma City.</p>
-    </div>
-  </section>
-
-  <ServicesGrid showViewAll={false} />
+  <ServicesGrid />
 
   <CallToAction />
 </BaseLayout>

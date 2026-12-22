@@ -1,0 +1,26 @@
+---
+import AppointmentLinks from '../ui/AppointmentLinks.astro'
+import { getService, serviceSummary } from '../../data/services'
+import type { Lang } from '../../data/translations'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const es = lang === 'es'
+const needs = es
+  ? ['Un teléfono inteligente, tableta o computadora con cámara y micrófono', 'Una conexión estable a internet', 'Un lugar privado y tranquilo', 'Acceso a Healow o al Portal del Paciente']
+  : ['A smartphone, tablet or computer with a camera and microphone', 'A stable internet connection', 'A quiet, private space', 'Your Healow or Patient Portal access']
+---
+<section class="intro">
+  <div class="site-width section grid lg:grid-cols-[1.5fr_1fr] items-center gap-10 lg:gap-20">
+    <div>
+      <p class="eyebrow mb-5">{es ? 'Telemedicina' : 'Telemedicine'}</p>
+      <h1>{es ? 'Atención de calidad, desde la comodidad de su casa' : 'Quality care, from the comfort of home'}</h1>
+      <p class="lead my-6">{serviceSummary(getService('telemedicine')!,lang)}</p>
+      <AppointmentLinks {lang} />
+    </div>
+    <div>
+      <h2 class="text-3xl mb-5">{es ? 'Qué necesita' : "What you'll need"}</h2>
+      <ul class="points text-neutral-600">{needs.map(need => <li>{need}</li>)}</ul>
+      <a href="#telemedicine-guide" class="link mt-6">{es ? 'Cómo conectarse' : 'How to join your visit'} ↓</a>
+    </div>
+  </div>
+</section>

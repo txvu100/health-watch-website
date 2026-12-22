@@ -76,6 +76,9 @@ function requireAccessibleIconsAndRequestCtas(html, file) {
     .map((match) => ({ attrs: match[1], text: textContent(match[2]) }))
     .filter((link) => /^(Request an Appointment|Solicitar una cita)$/i.test(link.text))
   const expectedHref = relative.startsWith('es/') ? '/es/contacto/' : '/contact/'
+  const preferredTimeNotice = relative.startsWith('es/')
+    ? 'Solicitar una cita no garantiza el horario que prefiere.'
+    : 'Requesting an appointment does not guarantee your preferred time.'
   const notice = relative.startsWith('es/')
     ? 'Enviar una solicitud no confirma su cita.'
     : 'Submitting this request does not confirm your appointment.'
@@ -83,11 +86,13 @@ function requireAccessibleIconsAndRequestCtas(html, file) {
     if (!link.attrs.includes(`href="${expectedHref}"`)) {
       throw new Error(`Request CTA has the wrong destination in ${relative}`)
     }
-    requireText(html, notice, file)
+    if (!html.includes(preferredTimeNotice)) requireText(html, notice, file)
   }
 }
 
 const requiredPages = [
+  'blog/index.html', 'es/blog/index.html',
+  'blog/preparing-for-your-first-visit/index.html', 'es/blog/como-prepararse-para-su-primera-visita/index.html',
   'terms/index.html', 'accessibility/index.html', 'nondiscrimination/index.html',
   'notice-of-privacy-practices/index.html', 'es/terminos/index.html',
   'es/accesibilidad/index.html', 'es/no-discriminacion/index.html',
@@ -100,17 +105,45 @@ const staleClaims = [
 ]
 
 const allFiles = await htmlFiles(outputDir)
-if (allFiles.length !== 44) throw new Error(`Expected 44 rendered pages, found ${allFiles.length}`)
+const posts = allFiles.filter((file) => /^(es\/)?blog\/[^/]+\/index\.html$/.test(path.relative(outputDir, file)))
+const expectedPages = 44 + posts.length
+if (allFiles.length !== expectedPages) throw new Error(`Expected ${expectedPages} rendered pages, found ${allFiles.length}`)
 const relativeFiles = new Set(allFiles.map((file) => path.relative(outputDir, file)))
 for (const page of requiredPages) if (!relativeFiles.has(page)) throw new Error(`Missing expected page: ${page}`)
 
+const translations = new Map()
 for (const file of allFiles) {
   const html = await readFile(file, 'utf8')
   const visibleMarkup = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
   if (/>\s*svg\s*</i.test(visibleMarkup)) throw new Error(`Found visible literal "svg" text in ${path.relative(outputDir, file)}`)
   if (/<text\b/i.test(visibleMarkup)) throw new Error(`Found SVG text in rendered HTML for ${path.relative(outputDir, file)}`)
   for (const claim of staleClaims) if (claim.test(visibleMarkup)) throw new Error(`Found stale claim ${claim} in ${path.relative(outputDir, file)}`)
-  requireText(html, 'src="https://www.google.com/maps?q=1924+N+Portland+Ave,+Oklahoma+City,+OK+73107&amp;output=embed"', file)
+  const relative = path.relative(outputDir, file)
+  if (process.env.PUBLIC_SITE_PREVIEW === 'true') {
+    requireText(html, '<meta name="robots" content="noindex, nofollow"', file)
+    rejectText(html, /<meta name="robots" content="index, follow"/, file)
+  }
+  const mapPages = ['index.html', 'es/index.html', 'contact/index.html', 'es/contacto/index.html']
+  const maps = visibleMarkup.match(/<iframe\b[^>]*src="https:\/\/www\.google\.com\/maps[^"]*"/g) ?? []
+  if (maps.length !== (mapPages.includes(relative) ? 1 : 0)) throw new Error(`Unexpected number of maps on ${relative}`)
+  if (maps.length) requireText(maps[0], 'src="https://www.google.com/maps?q=1924+N+Portland+Ave,+Oklahoma+City,+OK+73107&amp;output=embed"', file)
+  requireText(visibleMarkup, 'href="https://www.google.com/maps/dir/?api=1&amp;destination=1924+N+Portland+Ave,+Oklahoma+City,+OK+73107"', file)
+  if ((visibleMarkup.match(/<h1\b/g) ?? []).length !== 1) throw new Error(`Expected one main heading on ${relative}`)
+  rejectText(visibleMarkup, /\[[^\]]+\]\(\/(es\/)?telemedicin[ae]\/\)/, file)
+  if (['404.html', 'patient-portal/index.html'].includes(relative)) {
+    for (const id of ['english', 'espanol']) {
+      requireText(visibleMarkup, `href="#${id}"`, file)
+      requireText(visibleMarkup, `id="${id}"`, file)
+    }
+  } else {
+    const url = '/' + relative.replace(/index\.html$/, '')
+    const language = url.startsWith('/es/') ? 'en' : 'es'
+    const header = visibleMarkup.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? ''
+    const alternate = [...header.matchAll(/<a\b[^>]*>/g)].find(([tag]) => tag.includes(`hreflang="${language}"`))
+    const href = alternate?.[0].match(/href="([^"]+)"/)?.[1]
+    if (!href || href.startsWith('/es/') !== (language === 'es')) throw new Error(`Missing language switch on ${url}`)
+    translations.set(url, { href, questions: (visibleMarkup.match(/<details\b/g) ?? []).length })
+  }
   if (!html.includes("svg[aria-hidden=\"true\"]")) throw new Error(`Missing decorative SVG focus normalization in ${path.relative(outputDir, file)}`)
   for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     let schema
@@ -123,13 +156,22 @@ for (const file of allFiles) {
       throw new Error(`Incomplete JSON-LD in ${path.relative(outputDir, file)}`)
     }
   }
+  requireText(visibleMarkup, '>English</a>', file)
+  requireText(visibleMarkup, '>Español</a>', file)
   await requireInternalLinks(html, file)
   requireAccessibleIconsAndRequestCtas(html, file)
 }
 
+for (const [url, { href, questions }] of translations) {
+  const alternate = translations.get(href)
+  if (alternate?.href !== url) throw new Error(`Language links do not match between ${url} and ${href}`)
+  if (alternate.questions !== questions) throw new Error(`FAQ counts differ between ${url} and ${href}`)
+}
+
 const sitemap = await readFile(path.join(outputDir, 'sitemap-0.xml'), 'utf8')
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
-if (sitemapUrls.length !== 40) throw new Error(`Expected 40 sitemap URLs, found ${sitemapUrls.length}`)
+const expectedUrls = 40 + posts.length
+if (sitemapUrls.length !== expectedUrls) throw new Error(`Expected ${expectedUrls} sitemap URLs, found ${sitemapUrls.length}`)
 for (const url of sitemapUrls) {
   const pathname = new URL(url).pathname
   const target = pathname === '/'
@@ -147,19 +189,42 @@ const spanishHome = await readFile(path.join(outputDir, 'es/index.html'), 'utf8'
 for (const page of ['services/telemedicine/index.html', 'es/servicios/telemedicina/index.html']) {
   const file = path.join(outputDir, page)
   const html = await readFile(file, 'utf8')
+  const spanish = page.startsWith('es/')
+  requireLinkDestination(html, spanish ? 'página de Telemedicina' : 'Telemedicine page', spanish ? '/es/telemedicina/' : '/telemedicine/', file)
   rejectText(html, /(?:Telemedicine in Oklahoma City in Oklahoma City|Telemedicina en Oklahoma City en Oklahoma City)/i, file)
 }
 requireLinkDestination(home, 'Patient Portal – Sign In', 'https://mycw28.eclinicalweb.com/portal2846/jsp/100mp/login_otp.jsp', path.join(outputDir, 'index.html'))
 requireLinkDestination(spanishHome, 'Portal del Paciente – Iniciar sesión', 'https://mycw28.eclinicalweb.com/portal2846/jsp/100mp/login_otp.jsp', path.join(outputDir, 'es/index.html'))
 for (const [html, expected] of [
-  [home, ['Request an Appointment', 'href="/contact/"', 'Submitting this request does not confirm your appointment.']],
-  [spanishHome, ['Solicitar una cita', 'href="/es/contacto/"', 'Enviar una solicitud no confirma su cita.']],
+  [home, ['Request an Appointment', 'href="/contact/"', 'Requesting an appointment does not guarantee your preferred time.', 'Payment options', 'Medicaid (SoonerCare)', 'SoonerCare (Medicaid)']],
+  [spanishHome, ['Solicitar una cita', 'href="/es/contacto/"', 'Solicitar una cita no garantiza el horario que prefiere.', 'Formas de pago', 'Medicaid (SoonerCare)', 'SoonerCare (Medicaid)']],
 ]) for (const text of expected) requireText(html, text, html === home ? path.join(outputDir, 'index.html') : path.join(outputDir, 'es/index.html'))
 
-for (const page of ['insurance/index.html', 'es/seguros/index.html']) {
-  const html = await readFile(path.join(outputDir, page), 'utf8')
-  requireText(html, 'tel:+14059491552', path.join(outputDir, page))
-  requireText(html, page.startsWith('es/') ? 'La cobertura y la responsabilidad del paciente varían según el plan.' : 'Coverage and patient responsibility vary by plan.', path.join(outputDir, page))
+for (const [html, prefix, anchor] of [[home, '', 'insurance'], [spanishHome, 'es/', 'seguros']]) {
+  const file = path.join(outputDir, prefix, 'index.html')
+  if (relativeFiles.has(`${prefix}${anchor}/index.html`)) throw new Error('Unexpected standalone insurance page')
+  const services = path.join(outputDir, prefix ? 'es/servicios/index.html' : 'services/index.html')
+  const serviceHtml = await readFile(services, 'utf8')
+  requireText(serviceHtml, prefix ? '>Nuestros Servicios</h1>' : '>Our Services</h1>', services)
+  rejectText(serviceHtml, /Comprehensive family medicine for every stage of life|Medicina familiar integral para cada etapa de la vida/i, services)
+  requireText(html, 'id="location"', file)
+  if ((html.match(/<details\b/g) ?? []).length !== 6) throw new Error(`Expected six homepage questions in ${file}`)
+  requireLinkDestination(html, 'Blog', `/${prefix}blog/`, file)
+  requireText(html, `id="${anchor}"`, file)
+  requireText(html, 'tel:+14059491552', file)
+  requireText(html, prefix ? 'La cobertura y la responsabilidad del paciente varían según el plan.' : 'Coverage and patient responsibility vary by plan.', file)
+  const about = path.join(outputDir, prefix ? 'es/nosotros/index.html' : 'about/index.html')
+  const photo = html.match(/<img [^>]*src="([^"]*clinic-exterior[^"]*)"/)?.[1]
+  if (!photo) throw new Error(`Missing clinic photo in ${file}`)
+  requireText(await readFile(about, 'utf8'), `src="${photo}"`, about)
+}
+
+for (const file of posts) {
+  const url = '/' + path.relative(outputDir, file).replace(/index\.html$/, '')
+  const index = path.join(path.dirname(file), '..', 'index.html')
+  requireText(await readFile(index, 'utf8'), `href="${url}"`, index)
+  requireText(await readFile(file, 'utf8'), '"@type":"BlogPosting"', file)
+  if (!sitemapUrls.some((entry) => new URL(entry).pathname === url)) throw new Error(`Missing blog post in sitemap: ${url}`)
 }
 
 const diabetesPages = [

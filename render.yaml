@@ -47,6 +47,19 @@ services:
         name: Permissions-Policy
         value: "camera=(), geolocation=(), microphone=(), payment=(), usb=()"
     routes:
+      # Keep old bookmarks pointed at the payment details on each homepage.
+      - type: redirect
+        source: /insurance
+        destination: /#insurance
+      - type: redirect
+        source: /insurance/
+        destination: /#insurance
+      - type: redirect
+        source: /es/seguros
+        destination: /es/#seguros
+      - type: redirect
+        source: /es/seguros/
+        destination: /es/#seguros
       # The hand-written Spanish immigration page moved under /es/servicios/ when
       # Spanish service pages became data-generated. Both spellings are listed
       # because any inbound link may or may not carry the trailing slash.

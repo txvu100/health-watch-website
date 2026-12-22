@@ -1,9 +1,10 @@
 export const en = {
+  appointmentNotice: 'Requesting an appointment does not guarantee your preferred time. Please confirm availability with our staff before your visit.',
   nav: {
     home: 'Home',
     about: 'About',
     services: 'Services',
-    insurance: 'Insurance',
+    blog: 'Blog',
     telemedicine: 'Telemedicine',
     contact: 'Contact',
     patientPortal: 'Patient Portal',
@@ -18,7 +19,7 @@ export const en = {
     patientPortal: 'Patient Portal',
   },
   footer: {
-    description: 'A locally owned, independent family medical clinic in Oklahoma City.',
+    description: 'Personalized primary and preventive care for families in Oklahoma City.',
     explore: 'Explore',
     services: 'Services',
     visitUs: 'Visit us',
@@ -49,9 +50,8 @@ export const en = {
     points: [
       'Walk-ins welcome during regular business hours',
       'Same-day appointments may be available',
-      'Spanish-speaking staff are available',
+      'Spanish-speaking staff are usually available',
       'SoonerCare, Medicare, many commercial plans & self-pay',
-      'Locally owned and independently operated in Oklahoma City',
     ],
   },
   hoursTable: {

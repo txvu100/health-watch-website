@@ -1,28 +1,36 @@
 ---
-import Logo from '../ui/Logo.astro'
+import { route } from '../../data/routes'
 
 interface Props {
+  home?: boolean
   lang?: 'en' | 'es'
 }
-const { lang = 'en' } = Astro.props
+const { lang = 'en', home = false } = Astro.props
 
 const eyebrow = lang === 'es' ? 'Nuestra misión' : 'Our mission'
 const heading = lang === 'es'
   ? 'Nuestros pacientes son la piedra angular de nuestro éxito.'
   : 'Our patients are the cornerstone of our success.'
 const quote = lang === 'es'
-  ? 'Nuestra misión es brindar atención médica familiar conveniente, cortés y profesional, dando a cada paciente la atención individual que merece.'
-  : 'Our mission is to provide convenient, courteous, and professional family medical care while giving every patient the individual attention they deserve.'
+  ? 'Nuestra misión es ofrecer servicios de atención primaria y preventiva personalizados, con amabilidad y horarios convenientes, y dar a cada paciente la atención individual que merece.'
+  : 'Our mission is to provide convenient, courteous, and personalized primary and preventive care services while giving every patient the individual attention they deserve.'
 ---
 
-<section class="relative overflow-hidden bg-navy">
-  <div class="container relative max-w-3xl py-16 lg:py-[88px] flex flex-col items-center text-center gap-[26px]">
-    <Logo size={64} withWordmark={false} />
-    <div class="inline-flex items-center gap-2">
-      <span class="w-[7px] h-[7px] rounded-full bg-secondary"></span>
-      <span class="text-[13px] font-extrabold tracking-[1.8px] uppercase text-[#A9A6D0]">{eyebrow}</span>
+<section class="bg-mist">
+  <div class="site-width section grid lg:grid-cols-2 gap-7 lg:gap-20">
+    <div>
+      <p class="eyebrow mb-5">{eyebrow}</p>
+      <h2 class="max-w-lg">{heading}</h2>
+      {home && <a class="link mt-5" href={route('about',lang)}>{lang === 'es' ? 'Conozca a nuestro equipo' : 'Meet our care team'} →</a>}
     </div>
-    <h2 class="text-2xl lg:text-[30px] font-display font-extrabold tracking-[-0.4px] text-white">{heading}</h2>
-    <p class="text-xl lg:text-[26px] leading-[1.5] font-semibold tracking-[-0.3px] text-[#E7E5F5] text-balance">{quote}</p>
+    <div class="text-neutral-700 space-y-4">
+      {home && (
+        <>
+          <p>{lang === 'es' ? 'Le brindamos atención personalizada y orientación práctica para ayudarle a tomar decisiones informadas sobre su salud.' : 'We provide personalized care and practical guidance to help you make informed decisions about your health.'}</p>
+          <p>{lang === 'es' ? 'Ya sea que le toque una consulta de rutina o tenga alguna inquietud sobre su salud, estamos aquí para ayudarle.' : 'Whether you are due for a routine visit or have a health concern, we are here to help.'}</p>
+        </>
+      )}
+      <p>{quote}</p>
+    </div>
   </div>
 </section>

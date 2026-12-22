@@ -1,0 +1,9 @@
+---
+import BlogPage from '../../layouts/BlogPage.astro'
+import { blogPaths, type BlogPost } from '../../data/blog'
+
+export const getStaticPaths = () => blogPaths('en')
+interface Props { post?: BlogPost }
+---
+
+<BlogPage lang="en" post={Astro.props.post} />

@@ -1,11 +1,12 @@
 import type { Translations } from './en'
 
 export const es: Translations = {
+  appointmentNotice: 'Solicitar una cita no garantiza el horario que prefiere. Confirme la disponibilidad con nuestro personal antes de su visita.',
   nav: {
     home: 'Inicio',
     about: 'Nosotros',
     services: 'Servicios',
-    insurance: 'Seguros',
+    blog: 'Blog',
     telemedicine: 'Telemedicina',
     contact: 'Contacto',
     patientPortal: 'Portal del Paciente',
@@ -20,7 +21,7 @@ export const es: Translations = {
     patientPortal: 'Portal del Paciente',
   },
   footer: {
-    description: 'Clínica médica familiar independiente y de propiedad local en Oklahoma City.',
+    description: 'Atención primaria y preventiva personalizada para las familias de Oklahoma City.',
     explore: 'Explorar',
     services: 'Servicios',
     visitUs: 'Visítenos',
@@ -51,9 +52,8 @@ export const es: Translations = {
     points: [
       'Atendemos sin cita previa durante el horario regular',
       'Es posible que haya citas disponibles el mismo día',
-      'Hay personal que habla español disponible',
+      'Por lo general, contamos con personal que habla español',
       'SoonerCare, Medicare, muchos planes comerciales y pago propio',
-      'Clínica independiente de propiedad local en Oklahoma City',
     ],
   },
   hoursTable: {

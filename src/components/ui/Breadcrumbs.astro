@@ -12,7 +12,7 @@ interface Props {
 const { items, dark = false } = Astro.props
 ---
 
-<nav aria-label="Breadcrumb">
+<nav aria-label={Astro.currentLocale === 'es' ? 'Ruta de navegación' : 'Breadcrumb'}>
   <ol class="flex flex-wrap items-center gap-1.5 text-sm">
     {items.map((item, i) => (
       <li class="flex items-center gap-1.5">

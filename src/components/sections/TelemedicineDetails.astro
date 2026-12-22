@@ -1,0 +1,30 @@
+---
+import FAQ from './FAQ.astro'
+import { getService } from '../../data/services'
+import type { Lang } from '../../data/translations'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const es = lang === 'es'
+const service = getService('telemedicine')!
+const topics = es
+  ? ['Resfriados, gripe y enfermedades leves','Consultas de seguimiento cuando sean apropiadas','Detección de salud mental y conversaciones sobre referencias','Revisión de resultados de laboratorio','Preguntas médicas generales']
+  : ['Cold, flu and minor illness','Follow-up visits when appropriate','Mental health screening and referral discussions','Reviewing lab results','General medical questions']
+---
+<section class="bg-ivory border-y border-neutral-200">
+  <div class="site-width section grid lg:grid-cols-2 gap-10 lg:gap-20">
+    <div>
+      <h2 class="text-3xl mb-5">{es ? 'Cuándo usar la telemedicina' : 'What you can use it for'}</h2>
+      <ul class="points text-neutral-600">{topics.map(topic => <li>{topic}</li>)}</ul>
+    </div>
+    <div>
+      <h2 class="text-3xl mb-5">{es ? 'Cuándo acudir a la clínica' : 'Some visits are better in person'}</h2>
+      <p class="text-neutral-600">{es
+        ? 'Las consultas que requieren un examen físico o un procedimiento, como los exámenes de inmigración, la mayoría de las consultas de bienestar infantil y las visitas de pacientes nuevos, requieren atención en la clínica. Le avisaremos si es su caso.'
+        : "Conditions requiring a physical exam or in-person procedures — like immigration exams, most well-child checkups, and new-patient visits — still require an office visit. We'll let you know if that's the case for you."}</p>
+    </div>
+  </div>
+</section>
+<section class="site-width section split">
+  <h2>{es ? 'Preguntas sobre telemedicina' : 'Telemedicine FAQs'}</h2>
+  <FAQ faqs={es ? service.faqsEs : service.faqs} />
+</section>
