@@ -1,0 +1,22 @@
+---
+import type { Lang } from '../../data/translations'
+interface Props {
+  lang: Lang
+  features: {title: string; text: string}[]
+}
+const { lang, features } = Astro.props
+const es = lang === 'es'
+---
+<section>
+  <div class="site-width split section">
+    <h2>{es ? 'Atención en la que puede confiar' : 'Care you can count on'}</h2>
+    <dl class="divide-y divide-neutral-200">
+      {features.map(f => (
+        <div class="py-4 first:pt-0">
+          <dt class="text-xl font-semibold">{f.title}</dt>
+          <dd class="text-neutral-600">{f.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

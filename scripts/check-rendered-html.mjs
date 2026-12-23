@@ -57,6 +57,7 @@ async function requireInternalLinks(html, file) {
 
 function requireAccessibleIconsAndRequestCtas(html, file) {
   const relative = path.relative(outputDir, file)
+  rejectText(html, /Meet (?:our|your) (?:Oklahoma City family )?care team|Conozca a (?:nuestro|su) equipo/i, file)
   for (const svg of html.match(/<svg\b[\s\S]*?<\/svg>/g) || []) {
     const openingTag = svg.match(/^<svg\b[^>]*>/)?.[0] || ''
     if (/aria-hidden="true"/.test(openingTag) && !/focusable="false"/.test(openingTag)) {
@@ -216,7 +217,10 @@ for (const [html, prefix, anchor] of [[home, '', 'insurance'], [spanishHome, 'es
   const about = path.join(outputDir, prefix ? 'es/nosotros/index.html' : 'about/index.html')
   const photo = html.match(/<img [^>]*src="([^"]*clinic-exterior[^"]*)"/)?.[1]
   if (!photo) throw new Error(`Missing clinic photo in ${file}`)
-  requireText(await readFile(about, 'utf8'), `src="${photo}"`, about)
+  const aboutHtml = await readFile(about, 'utf8')
+  requireText(aboutHtml, `src="${photo}"`, about)
+  requireText(aboutHtml, prefix ? 'Atención en la que puede confiar' : 'Care you can count on', about)
+  rejectText(aboutHtml, /"@type"\s*:\s*"(?:Physician|Person)"/, about)
 }
 
 for (const file of posts) {

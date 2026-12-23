@@ -1,6 +1,4 @@
 ---
-import { route } from '../../data/routes'
-
 interface Props {
   home?: boolean
   lang?: 'en' | 'es'
@@ -21,7 +19,6 @@ const quote = lang === 'es'
     <div>
       <p class="eyebrow mb-5">{eyebrow}</p>
       <h2 class="max-w-lg">{heading}</h2>
-      {home && <a class="link mt-5" href={route('about',lang)}>{lang === 'es' ? 'Conozca a nuestro equipo' : 'Meet our care team'} →</a>}
     </div>
     <div class="text-neutral-700 space-y-4">
       {home && (
