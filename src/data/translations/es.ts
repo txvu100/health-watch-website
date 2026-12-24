@@ -7,6 +7,7 @@ export const es: Translations = {
     about: 'Nosotros',
     services: 'Servicios',
     blog: 'Blog',
+    careers: 'Empleos',
     telemedicine: 'Telemedicina',
     contact: 'Contacto',
     patientPortal: 'Portal del Paciente',

@@ -12,8 +12,6 @@ export interface ServiceAppointmentCta {
   labelEs: string
   helper: string
   helperEs: string
-  confirmationNotice: string
-  confirmationNoticeEs: string
 }
 
 export interface Service {
@@ -176,8 +174,6 @@ Participamos con SoonerCare y Medicare, aceptamos muchos planes comerciales y at
       labelEs: 'Programe una visita para la presión arterial',
       helper: 'Tell our staff you are requesting a blood pressure visit.',
       helperEs: 'Dígale a nuestro personal que desea solicitar una visita para la presión arterial.',
-      confirmationNotice: 'Submitting this request does not confirm your appointment. Our staff will contact you to finalize scheduling.',
-      confirmationNoticeEs: 'Enviar una solicitud no confirma su cita. Nuestro personal se comunicará con usted para finalizar la programación.',
     },
     relatedSlugs: ['diabetes-management', 'annual-sports-physicals', 'weight-loss-metabolic-services'],
   },
@@ -302,8 +298,6 @@ Nuestros servicios para la diabetes pueden incluir:`,
       labelEs: 'Programe este servicio',
       helper: 'Diabetes follow-up visits are typically scheduled and may include laboratory work. Same-day appointments may be available; call to confirm availability and visit requirements.',
       helperEs: 'Las citas de seguimiento para la diabetes generalmente se programan y pueden incluir análisis de laboratorio. Es posible que haya citas disponibles el mismo día; llame para confirmar la disponibilidad y los requisitos de la visita.',
-      confirmationNotice: 'Submitting this request does not confirm your appointment. Our staff will contact you to finalize scheduling.',
-      confirmationNoticeEs: 'Enviar una solicitud no confirma su cita. Nuestro personal se comunicará con usted para finalizar la programación.',
     },
     relatedSlugs: ['blood-pressure-management', 'weight-loss-metabolic-services', 'annual-sports-physicals'],
   },
@@ -841,8 +835,6 @@ Los resultados individuales varían. Las recomendaciones de tratamiento para el 
       labelEs: 'Solicitar una cita',
       helper: 'Tell our staff you are requesting a Weight Loss & Metabolic Services visit.',
       helperEs: 'Dígale a nuestro personal que está solicitando una visita de Pérdida de Peso y Servicios Metabólicos.',
-      confirmationNotice: 'Submitting this request does not confirm your appointment. Our staff will contact you to finalize scheduling.',
-      confirmationNoticeEs: 'Enviar una solicitud no confirma su cita. Nuestro personal se comunicará con usted para finalizar la programación.',
     },
   },
   {

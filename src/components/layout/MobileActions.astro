@@ -1,0 +1,50 @@
+---
+import { CLINIC } from '../../data/clinic'
+import { route } from '../../data/routes'
+import type { Lang } from '../../data/translations'
+import Icon from '../ui/Icon.astro'
+
+const { lang } = Astro.props as { lang: Lang }
+const es = lang === 'es'
+const links = [
+  { icon: 'home', label: es ? 'Inicio' : 'Home', href: route('home', lang) },
+  { icon: 'phone', label: es ? 'Llamar' : 'Call Us', href: `tel:${CLINIC.phoneE164}` },
+  { icon: 'calendar', label: es ? 'Citas' : 'Appointments', href: route('contact', lang) },
+  { icon: 'location', label: es ? 'Cómo llegar' : 'Directions', href: CLINIC.mapsDirectionsUrl },
+] as const
+---
+<nav class="mobile-actions" aria-label={es ? 'Accesos rápidos' : 'Quick links'}>
+  {links.map(({icon, label, href}) => (
+    <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+      <Icon name={icon} size={22} />{label}
+    </a>
+  ))}
+</nav>
+<style>
+  .mobile-actions { display:none }
+  @media screen and (max-width: 47.999rem) and (min-height: 30rem) {
+    :global(html) { scroll-padding-bottom:calc(5rem + env(safe-area-inset-bottom)) }
+    :global(body) { container-type:inline-size }
+    :global(footer) { padding-bottom:calc(4.25rem + env(safe-area-inset-bottom)) }
+    @container (width < 18rem) { :global(footer) { padding-bottom:0 } }
+    .mobile-actions {
+      display:grid; grid-template-columns:1fr 1fr 1.45fr 1.2fr;
+      position:fixed; inset:auto 0 0; z-index:20;
+      background:white; border-top:1px solid var(--color-neutral-200);
+      padding:0 4px env(safe-area-inset-bottom);
+      box-shadow:0 -3px 16px #20344a0d;
+    }
+    :global(body:has(#mobile-nav)) .mobile-actions { display:none }
+    a {
+      display:flex; min-height:4.25rem; gap:.25rem; padding:4px 0;
+      align-items:center; justify-content:center; flex-direction:column;
+      font-size:clamp(.78rem,3.5vw,.95rem); overflow-wrap:anywhere; min-width:0; font-weight:600; line-height:1.15;
+      color:var(--color-primary); text-align:center;
+    }
+    @container (width < 18rem) {
+      .mobile-actions { position:static; grid-template-columns:repeat(2, minmax(0,1fr)) }
+    }
+    a[aria-current], a:hover { background:var(--color-mist); color:var(--color-primary-dark) }
+    a:focus-visible { outline-offset:-3px }
+  }
+</style>

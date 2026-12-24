@@ -5,6 +5,7 @@ export const en = {
     about: 'About',
     services: 'Services',
     blog: 'Blog',
+    careers: 'Careers',
     telemedicine: 'Telemedicine',
     contact: 'Contact',
     patientPortal: 'Patient Portal',

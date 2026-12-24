@@ -15,9 +15,9 @@ const currentPath = Astro.url.pathname
     {lang === 'es' ? 'Ir al contenido principal' : 'Skip to main content'}
   </a>
   <UtilityBar {lang} {esPath} {enPath} />
-  <div class="site-width flex items-center justify-between gap-2 sm:gap-4 py-3.5 lg:py-5">
-    <a href={route('home', lang)} class="flex shrink-0"><Logo size={54} prominent /></a>
-    <nav class="hidden xl:flex items-center gap-7" aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}>
+  <div class="site-width flex items-center justify-between gap-2 sm:gap-4 py-2 sm:py-3 lg:py-5">
+    <a href={route('home', lang)} class="flex min-w-0"><Logo size={54} prominent /></a>
+    <nav class="hidden xl:flex items-center gap-5" aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}>
       {NAV_KEYS.map(key => {
         const href = route(key, lang)
         const active = currentPath === href || (key !== 'home' && currentPath.startsWith(href))
@@ -27,7 +27,7 @@ const currentPath = Astro.url.pathname
         </a>
       })}
     </nav>
-    <div class="flex items-center gap-5">
+    <div class="flex items-center gap-3 xl:gap-0">
       <a class="action hidden sm:inline-flex text-base" href={route('contact', lang)}>{t.nav.bookAppointment}</a>
       <MobileMenu client:load {lang} />
     </div>

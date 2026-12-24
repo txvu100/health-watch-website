@@ -80,18 +80,17 @@ function requireAccessibleIconsAndRequestCtas(html, file) {
   const preferredTimeNotice = relative.startsWith('es/')
     ? 'Solicitar una cita no garantiza el horario que prefiere.'
     : 'Requesting an appointment does not guarantee your preferred time.'
-  const notice = relative.startsWith('es/')
-    ? 'Enviar una solicitud no confirma su cita.'
-    : 'Submitting this request does not confirm your appointment.'
+  if (relative === expectedHref.slice(1) + 'index.html') requireText(html, preferredTimeNotice, file)
+  else if (html.includes(preferredTimeNotice)) throw new Error('Repeated appointment notice in ' + relative)
   for (const link of requestLinks) {
     if (!link.attrs.includes(`href="${expectedHref}"`)) {
       throw new Error(`Request CTA has the wrong destination in ${relative}`)
     }
-    if (!html.includes(preferredTimeNotice)) requireText(html, notice, file)
   }
 }
 
 const requiredPages = [
+  'careers/index.html', 'es/empleos/index.html',
   'blog/index.html', 'es/blog/index.html',
   'blog/preparing-for-your-first-visit/index.html', 'es/blog/como-prepararse-para-su-primera-visita/index.html',
   'terms/index.html', 'accessibility/index.html', 'nondiscrimination/index.html',
@@ -107,7 +106,7 @@ const staleClaims = [
 
 const allFiles = await htmlFiles(outputDir)
 const posts = allFiles.filter((file) => /^(es\/)?blog\/[^/]+\/index\.html$/.test(path.relative(outputDir, file)))
-const expectedPages = 44 + posts.length
+const expectedPages = 46 + posts.length
 if (allFiles.length !== expectedPages) throw new Error(`Expected ${expectedPages} rendered pages, found ${allFiles.length}`)
 const relativeFiles = new Set(allFiles.map((file) => path.relative(outputDir, file)))
 for (const page of requiredPages) if (!relativeFiles.has(page)) throw new Error(`Missing expected page: ${page}`)
@@ -171,7 +170,7 @@ for (const [url, { href, questions }] of translations) {
 
 const sitemap = await readFile(path.join(outputDir, 'sitemap-0.xml'), 'utf8')
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
-const expectedUrls = 40 + posts.length
+const expectedUrls = 42 + posts.length
 if (sitemapUrls.length !== expectedUrls) throw new Error(`Expected ${expectedUrls} sitemap URLs, found ${sitemapUrls.length}`)
 for (const url of sitemapUrls) {
   const pathname = new URL(url).pathname
@@ -183,6 +182,21 @@ for (const url of sitemapUrls) {
   } catch {
     throw new Error(`Sitemap URL has no rendered page: ${url}`)
   }
+}
+
+const jobs = JSON.parse(await readFile('src/data/openings.json', 'utf8'))
+for (const spanish of [false, true]) {
+  const jobsPage = path.join(outputDir, spanish ? 'es/empleos/index.html' : 'careers/index.html')
+  const careers = await readFile(jobsPage, 'utf8')
+  if (jobs.length) requireText(careers, 'name="resume"', jobsPage)
+  else {
+    requireText(careers, spanish ? 'En este momento no hay vacantes' : 'There are no current openings', jobsPage)
+    rejectText(careers, /<form\b/, jobsPage)
+  }
+  const videoPage = path.join(outputDir, spanish ? 'es/telemedicina/index.html' : 'telemedicine/index.html')
+  const video = await readFile(videoPage, 'utf8')
+  requireText(video, spanish ? 'Cómo funciona' : 'How it works', videoPage)
+  requireText(video, 'id="telemedicine-guide"', videoPage)
 }
 
 const home = await readFile(path.join(outputDir, 'index.html'), 'utf8')
@@ -197,8 +211,8 @@ for (const page of ['services/telemedicine/index.html', 'es/servicios/telemedici
 requireLinkDestination(home, 'Patient Portal – Sign In', 'https://mycw28.eclinicalweb.com/portal2846/jsp/100mp/login_otp.jsp', path.join(outputDir, 'index.html'))
 requireLinkDestination(spanishHome, 'Portal del Paciente – Iniciar sesión', 'https://mycw28.eclinicalweb.com/portal2846/jsp/100mp/login_otp.jsp', path.join(outputDir, 'es/index.html'))
 for (const [html, expected] of [
-  [home, ['Request an Appointment', 'href="/contact/"', 'Requesting an appointment does not guarantee your preferred time.', 'Payment options', 'Medicaid (SoonerCare)', 'SoonerCare (Medicaid)']],
-  [spanishHome, ['Solicitar una cita', 'href="/es/contacto/"', 'Solicitar una cita no garantiza el horario que prefiere.', 'Formas de pago', 'Medicaid (SoonerCare)', 'SoonerCare (Medicaid)']],
+  [home, ['Request an Appointment', 'href="/contact/"', 'Payment options', 'Medicaid (SoonerCare)', 'SoonerCare (Medicaid)']],
+  [spanishHome, ['Solicitar una cita', 'href="/es/contacto/"', 'Formas de pago', 'Medicaid (SoonerCare)', 'SoonerCare (Medicaid)']],
 ]) for (const text of expected) requireText(html, text, html === home ? path.join(outputDir, 'index.html') : path.join(outputDir, 'es/index.html'))
 
 for (const [html, prefix, anchor] of [[home, '', 'insurance'], [spanishHome, 'es/', 'seguros']]) {
@@ -206,6 +220,8 @@ for (const [html, prefix, anchor] of [[home, '', 'insurance'], [spanishHome, 'es
   if (relativeFiles.has(`${prefix}${anchor}/index.html`)) throw new Error('Unexpected standalone insurance page')
   const services = path.join(outputDir, prefix ? 'es/servicios/index.html' : 'services/index.html')
   const serviceHtml = await readFile(services, 'utf8')
+  if ((serviceHtml.match(/<article\b[^>]*>\s*<img\b/g) ?? []).length !== 10) throw new Error('Missing service cards in ' + services)
+  requireLinkDestination(html, prefix ? 'Empleos' : 'Careers', prefix ? '/es/empleos/' : '/careers/', file)
   requireText(serviceHtml, prefix ? '>Nuestros Servicios</h1>' : '>Our Services</h1>', services)
   rejectText(serviceHtml, /Comprehensive family medicine for every stage of life|Medicina familiar integral para cada etapa de la vida/i, services)
   requireText(html, 'id="location"', file)
@@ -243,7 +259,6 @@ const diabetesPages = [
       'A1C goal of approximately 7% or lower may be recommended.',
       'healthcare provider',
       'href="https://diabetes.org/about-diabetes/a1c"',
-      'Submitting this request does not confirm your appointment.',
     ],
     prohibited: [
       /Type 1/i,
@@ -265,7 +280,6 @@ const diabetesPages = [
       'meta de A1C de aproximadamente 7% o menos',
       'proveedor de atención médica',
       'href="https://diabetes.org/about-diabetes/a1c"',
-      'Enviar una solicitud no confirma su cita.',
     ],
     prohibited: [
       /tipo 1/i,

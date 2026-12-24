@@ -1,5 +1,6 @@
 ---
 import type { FAQ } from '../../data/faq'
+import { CLINIC } from '../../data/clinic'
 interface Props { faqs: FAQ[] }
 const { faqs } = Astro.props
 ---
@@ -11,7 +12,9 @@ const { faqs } = Astro.props
         <span aria-hidden="true" class="text-primary text-2xl group-open:rotate-45">+</span>
       </summary>
       <div class="pb-6 text-neutral-600">
-        <p>{faq.a}</p>
+        <p>{faq.a.split(CLINIC.phone).map((part, index) => (
+          <>{index > 0 && <a class="link whitespace-nowrap" href={`tel:${CLINIC.phoneE164}`}>{CLINIC.phone}</a>}{part}</>
+        ))}</p>
         {faq.source && <a class="link mt-3 underline" href={faq.source.href} target="_blank" rel="noopener noreferrer">{faq.source.label}</a>}
       </div>
     </details>

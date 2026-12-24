@@ -68,19 +68,19 @@ onBeforeUnmount(() => {
       :aria-expanded="isOpen"
       aria-controls="mobile-nav"
       :aria-label="t.nav.toggleMenu"
-      class="xl:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5 rounded-md focus-visible:outline-2 focus-visible:outline-primary"
+      class="xl:hidden flex flex-col justify-center items-center w-[44px] h-[44px] gap-[6px] rounded-md focus-visible:outline-2 focus-visible:outline-primary"
     >
       <span
-        class="block w-6 h-0.5 bg-primary transition-all duration-200"
-        :class="isOpen ? 'rotate-45 translate-y-2' : ''"
+        class="block w-[24px] h-[2px] bg-primary transition-all duration-200"
+        :class="isOpen ? 'rotate-45 translate-y-[8px]' : ''"
       />
       <span
-        class="block w-6 h-0.5 bg-primary transition-all duration-200"
+        class="block w-[24px] h-[2px] bg-primary transition-all duration-200"
         :class="isOpen ? 'opacity-0' : ''"
       />
       <span
-        class="block w-6 h-0.5 bg-primary transition-all duration-200"
-        :class="isOpen ? '-rotate-45 -translate-y-2' : ''"
+        class="block w-[24px] h-[2px] bg-primary transition-all duration-200"
+        :class="isOpen ? '-rotate-45 -translate-y-[8px]' : ''"
       />
     </button>
 
@@ -107,7 +107,7 @@ onBeforeUnmount(() => {
           <button
             @click="close"
             :aria-label="t.nav.closeMenu"
-            class="text-white/80 hover:text-white transition-colors"
+            class="grid place-items-center shrink-0 w-11 h-11 text-white/80 hover:text-white transition-colors"
           >
             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />

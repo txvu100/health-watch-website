@@ -1,0 +1,80 @@
+---
+import type { Lang } from '../../data/translations'
+type Position = { id: string; title: Record<Lang, string>; description: Record<Lang, string> }
+interface Props { openings: Position[]; lang: Lang; endpoint: string }
+const { openings, lang, endpoint } = Astro.props
+const es = lang === 'es'
+---
+<section class="site-width section split">
+  <div>
+    <h2>{es ? 'Vacantes' : 'Open positions'}</h2>
+    {openings.map(job => (
+      <article class="mt-7">
+        <h3 class="text-2xl">{job.title[lang]}</h3>
+        <p class="mt-2">{job.description[lang]}</p>
+      </article>
+    ))}
+  </div>
+  <div>
+    <h2 class="mb-5">{es ? 'Solicitud de empleo' : 'Job application'}</h2>
+    <form id="application" action={endpoint} method="post" enctype="multipart/form-data" class="grid min-w-0 gap-4">
+      <label>{es ? 'Puesto' : 'Position'}
+        <select name="position" required>{openings.map(job => <option value={job.id}>{job.title[lang]}</option>)}</select>
+      </label>
+      <label>{es ? 'Nombre completo' : 'Full name'}<input name="name" required maxlength="100" autocomplete="name" /></label>
+      <label>{es ? 'Teléfono' : 'Phone'}<input name="phone" type="tel" required maxlength="30" autocomplete="tel" /></label>
+      <label>{es ? 'Correo electrónico' : 'Email'}<input name="email" type="email" required maxlength="254" autocomplete="email" /></label>
+      <label>{es ? 'Currículum (PDF de hasta 5 MB)' : 'Résumé (PDF up to 5 MB)'}
+        <input type="file" name="resume" accept=".pdf,application/pdf" required />
+      </label>
+      <input name="website" hidden tabindex="-1" autocomplete="off" />
+      <p class="text-base text-neutral-600">{es
+        ? 'Enviaremos sus datos y su currículum por correo electrónico a la clínica para evaluar su solicitud. No incluya datos médicos, números de seguro social ni documentos de identidad.'
+        : 'Your details and résumé will be emailed to the clinic for hiring review. Please leave out medical information, Social Security numbers and identity documents.'}</p>
+      <button class="action" disabled>{es ? 'Enviar solicitud' : 'Submit application'}</button>
+      <noscript>{es ? 'Active JavaScript para enviar su solicitud.' : 'Enable JavaScript to apply.'}</noscript>
+    </form>
+    <p class="mt-3 font-semibold" role="status" id="application-status"></p>
+  </div>
+</section>
+<style>
+  label { min-width:0; font-weight:600 }
+  input:not([hidden]), select { display:block; width:100%; border:1px solid var(--color-neutral-400); border-radius:6px; font-weight:400; padding:.6rem; margin-top:.25rem }
+  input::file-selector-button { margin-right:.5rem; color:var(--color-primary); font-weight:600; cursor:pointer }
+  button:disabled { opacity:.65 }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#application')
+  if (form) {
+    const button = form.querySelector('button')!
+    const status = document.querySelector<HTMLElement>('#application-status')!
+    const es = document.documentElement.lang === 'es'
+    button.disabled = false
+    form.addEventListener('submit', async event => {
+      event.preventDefault()
+      if (button.disabled) return
+      const body = new FormData(form)
+      const file = body.get('resume') as File
+      if (!file.size || file.size > 5_000_000 || !/\.pdf$/i.test(file.name)) {
+        status.textContent = es ? 'Adjunte un PDF de hasta 5 MB.' : 'Attach a PDF up to 5 MB.'
+        return
+      }
+      button.disabled = true
+      status.textContent = es ? 'Enviando…' : 'Sending…'
+      try {
+        const result = await fetch(form.action, { method:'POST', body })
+        if (result.status === 400 || result.status === 413) {
+          status.textContent = es ? 'Revise sus datos y adjunte un PDF válido.' : 'Check your contact details and attach a valid PDF.'
+        } else if (result.status === 201) {
+          form.reset()
+          form.hidden = true
+          status.textContent = es ? 'Gracias. Su solicitud se ha enviado.' : 'Thank you. Your application has been sent.'
+          return
+        } else throw new Error()
+      } catch {
+        status.textContent = es ? 'No se pudo confirmar el envío. Inténtelo más tarde.' : 'We couldn’t confirm delivery. Please try again later.'
+      }
+      button.disabled = false
+    })
+  }
+</script>

@@ -4,14 +4,10 @@ interface Props { lang?: 'en' | 'es' }
 const { lang = 'en' } = Astro.props
 const es = lang === 'es'
 const content = es ? {
-  heading: 'Cómo programar y acceder a su consulta por video',
-  schedule: '1. Solicite su cita',
-  scheduling: [
-    `Llame al ${CLINIC.phone} y solicite una cita de telemedicina.`,
-    'Nuestro equipo confirmará si una consulta por video es apropiada y le indicará la fecha, la hora y cómo conectarse. Su solicitud no confirma una cita.',
-    'Antes de la cita, compruebe su acceso a Healow o al Portal del Paciente. Prepare un dispositivo con cámara y micrófono, conexión a internet y un lugar privado.',
-  ],
-  access: '2. Elija cómo conectarse',
+  heading: 'Prepare su consulta por video',
+  needs: 'Qué necesita',
+  items: ['Un teléfono inteligente, tableta o computadora con cámara y micrófono', 'Una conexión estable a internet', 'Un lugar privado y tranquilo', 'Acceso a Healow o al Portal del Paciente'],
+  booking: 'Nuestro equipo confirmará si una consulta por video es apropiada y le indicará la fecha, la hora y cómo conectarse. Su solicitud no confirma una cita.',
   intro: 'Puede acceder a su cita confirmada mediante la aplicación Healow o el Portal del Paciente. Conéctese unos 15 minutos antes y siga las instrucciones de la clínica.',
   app: 'Mediante la aplicación Healow',
   appSteps: [
@@ -28,19 +24,15 @@ const content = es ? {
     'Entre a la sala de espera virtual y espere a su proveedor.',
   ],
   portalButton: 'Abrir el Portal del Paciente →',
-  help: '3. ¿Todavía no tiene acceso al portal?',
+  help: '¿Todavía no tiene acceso al portal?',
   helpText: 'La clínica debe proporcionarle acceso al Portal del Paciente antes de que pueda usarlo. Llame antes de su cita para solicitar acceso o ayuda con su cuenta. Nuestro equipo también puede ayudarle a configurar Healow.',
   trouble: 'Si no aparece su cita, no puede iniciar sesión o tiene problemas con el video o el audio, llame a la clínica. Los nombres de los botones pueden variar según la versión de la aplicación o del portal.',
   call: 'Llame al',
 } : {
-  heading: 'How to schedule and join your video visit',
-  schedule: '1. Request your appointment',
-  scheduling: [
-    `Call ${CLINIC.phone} and ask for a telemedicine appointment.`,
-    'Our team will confirm whether a video visit is appropriate and provide your appointment date, time, and connection instructions. Your request does not confirm an appointment.',
-    'Before your appointment, check that you can sign in to Healow or the Patient Portal. Have a device with a camera and microphone, internet access, and a private space ready.',
-  ],
-  access: '2. Choose how to join',
+  heading: 'Get ready for your video visit',
+  needs: 'What you’ll need',
+  items: ['A smartphone, tablet or computer with a camera and microphone', 'A stable internet connection', 'A quiet, private space', 'Your Healow or Patient Portal access'],
+  booking: 'Our team will confirm whether a video visit is appropriate and provide your appointment date, time, and connection instructions. Your request does not confirm an appointment.',
   intro: 'You can access your confirmed appointment through the Healow app or the Patient Portal. Sign in about 15 minutes early and follow the clinic’s visit instructions.',
   app: 'Through the Healow app',
   appSteps: [
@@ -57,42 +49,39 @@ const content = es ? {
     'Enter the virtual waiting room and wait for your provider.',
   ],
   portalButton: 'Open Patient Portal →',
-  help: '3. Don’t have Patient Portal access yet?',
+  help: 'Don’t have Patient Portal access yet?',
   helpText: 'The clinic must provide Patient Portal access before you can use it. Call before your appointment to request access or get help with your account. Our team can also help you set up Healow.',
   trouble: 'If your appointment is missing, you cannot sign in, or your video or audio is not working, call the clinic. Button names may vary with the app or portal version.',
   call: 'Call',
 }
 ---
-<section class="site-width section" aria-labelledby="telemedicine-guide">
-  <h2 id="telemedicine-guide" class="mb-9 max-w-4xl">{content.heading}</h2>
-  <div class="split border-t border-neutral-200 py-8">
-    <h3 class="text-2xl">{content.schedule}</h3>
-    <div>
-      <ol class="points text-neutral-600">{content.scheduling.map(step => <li>{step}</li>)}</ol>
-      <a href={`tel:${CLINIC.phoneE164}`} class="link mt-4">{content.call} {CLINIC.phone}</a>
-    </div>
+<section class="site-width split border-t border-neutral-200 section" aria-labelledby="telemedicine-guide">
+  <div>
+    <h2 id="telemedicine-guide">{content.heading}</h2>
+    <h3 class="text-2xl mt-6 mb-3">{content.needs}</h3>
+    <ul class="points text-neutral-600">{content.items.map(item => <li>{item}</li>)}</ul>
   </div>
-  <div class="split border-t border-neutral-200 py-8">
-    <h3 class="text-2xl">{content.access}</h3>
-    <div>
-      <p class="text-neutral-600">{content.intro}</p>
-      {[{ title: content.app, steps: content.appSteps }, { title: content.portal, steps: content.portalSteps }].map((method, index) => (
-        <div class="mt-7">
-          <h4 class="text-xl mb-3">{method.title}</h4>
-          <ol class="list-decimal pl-6 space-y-2 text-neutral-600">
-            {method.steps.map(step => <li class="pl-1">{step}</li>)}
-          </ol>
-          {index === 1 && <a href={CLINIC.patientPortalUrl} target="_blank" rel="noopener noreferrer" class="link mt-5">{content.portalButton}</a>}
-        </div>
-      ))}
-    </div>
-  </div>
-  <div class="split border-t border-neutral-200 pt-8">
-    <h3 class="text-2xl">{content.help}</h3>
-    <div>
+  <div>
+    <p class="text-neutral-600 mb-4">{content.booking}</p>
+    <p class="text-neutral-600 mb-5">{content.intro}</p>
+    {[{ title: content.app, steps: content.appSteps }, { title: content.portal, steps: content.portalSteps }].map((method, index) => (
+      <details class="group border-t border-neutral-200">
+        <summary class="flex justify-between gap-4 py-4 cursor-pointer font-semibold text-xl hover:text-primary">
+          {method.title}<span aria-hidden="true" class="text-primary group-open:rotate-45">+</span>
+        </summary>
+        <ol class="list-decimal pl-6 space-y-2 pb-5 text-neutral-600">
+          {method.steps.map(step => <li class="pl-1">{step}</li>)}
+        </ol>
+        {index === 1 && <a href={CLINIC.patientPortalUrl} target="_blank" rel="noopener noreferrer" class="link mb-5">{content.portalButton}</a>}
+      </details>
+    ))}
+    <details class="group border-y border-neutral-200">
+      <summary class="flex justify-between gap-4 py-4 cursor-pointer font-semibold text-xl hover:text-primary">
+        {content.help}<span aria-hidden="true" class="text-primary group-open:rotate-45">+</span>
+      </summary>
       <p class="text-neutral-600">{content.helpText}</p>
       <a href={`tel:${CLINIC.phoneE164}`} class="link my-4">{content.call} {CLINIC.phone}</a>
-      <p class="text-base text-neutral-600">{content.trouble}</p>
-    </div>
+      <p class="text-base text-neutral-600 pb-4">{content.trouble}</p>
+    </details>
   </div>
 </section>

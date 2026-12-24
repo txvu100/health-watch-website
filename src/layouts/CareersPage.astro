@@ -1,0 +1,43 @@
+---
+import BaseLayout from './BaseLayout.astro'
+import ClinicPhoto from '../components/ui/ClinicPhoto.astro'
+import ApplicationForm from '../components/sections/ApplicationForm.astro'
+import openings from '../data/openings.json'
+import { CLINIC } from '../data/clinic'
+import { route, esPathFor, enPathFor } from '../data/routes'
+import { useTranslations, type Lang } from '../data/translations'
+
+const { lang } = Astro.props as { lang: Lang }
+const es = lang === 'es'
+const title = useTranslations(lang).nav.careers
+const description = es
+  ? 'Consulte las vacantes de Health Watch Medical Clinic en Oklahoma City.'
+  : 'Find current job openings at Health Watch Medical Clinic in Oklahoma City.'
+const endpoint = import.meta.env.PUBLIC_APPLICATION_ENDPOINT
+if (openings.length && !endpoint?.startsWith('https://')) throw new Error('Set a secure application endpoint before publishing jobs.')
+---
+<BaseLayout {lang} {title} {description} canonical={CLINIC.siteUrl + route('careers',lang)}
+  esPath={esPathFor('careers')} enPath={enPathFor('careers')}>
+  <section class="intro">
+    <div class="site-width section grid lg:grid-cols-2 items-center gap-8 lg:gap-16">
+      <div>
+        <p class="eyebrow mb-4">{title}</p>
+        <h1>{es ? 'Trabaje con nosotros' : 'Work with us'}</h1>
+        <p class="lead mt-5">{es
+          ? 'En Health Watch Medical Clinic, trabajamos juntos para que las familias de Oklahoma City se sientan escuchadas y bien atendidas en cada visita.'
+          : 'At Health Watch Medical Clinic, we work together to make sure Oklahoma City families feel heard and cared for at every visit.'}</p>
+        {!openings.length && (
+          <div class="mt-8 border-l-4 border-primary pl-5">
+            <h2 class="text-2xl">{es ? 'En este momento no hay vacantes' : 'There are no current openings'}</h2>
+            <p class="mt-2 text-neutral-600">{es
+              ? 'Cuando haya una vacante, publicaremos aquí la descripción del puesto y el formulario de solicitud.'
+              : 'When a position opens, you’ll find the job description and application form here.'}</p>
+          </div>
+        )}
+        <a class="link mt-7" href={route('about', lang)}>{es ? 'Conozca nuestra clínica' : 'About our clinic'} →</a>
+      </div>
+      <ClinicPhoto {lang} />
+    </div>
+  </section>
+  {openings.length > 0 && <ApplicationForm {lang} {openings} {endpoint} />}
+</BaseLayout>

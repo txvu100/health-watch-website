@@ -116,7 +116,7 @@ const schemas = [serviceSchema, breadcrumbSchema, ...(faqSchema ? [faqSchema] : 
   <section class="section site-width grid lg:grid-cols-[1.9fr_1fr] gap-10 lg:gap-20 items-start">
     <div class="reading">
       {description.split('\n\n').filter(Boolean).map((para) => (
-        <p set:html={para.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((\/(?:es\/)?telemedicin[ae]\/)\)/g, '<a href="$2">$1</a>')} />
+        <p set:html={para.replaceAll(CLINIC.phone, `<a class="whitespace-nowrap" href="tel:${CLINIC.phoneE164}">${CLINIC.phone}</a>`).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((\/(?:es\/)?telemedicin[ae]\/)\)/g, '<a href="$2">$1</a>')} />
       ))}
       {serviceItems && serviceItems.length > 0 && (
         <>

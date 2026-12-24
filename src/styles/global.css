@@ -56,3 +56,17 @@
   .split { display:grid; gap:2rem; }
   @media(min-width:56rem) { .split { grid-template-columns:minmax(0, 1fr) minmax(0,1.65fr); gap:clamp(3rem,6vw,6rem); } }
 }
+
+@media (max-width: 40rem) {
+  body { font-size:1.0625rem; line-height:1.5 }
+  .section { padding-block:2rem }
+  .lead { font-size:1.125rem }
+  .eyebrow { font-size:.775rem; letter-spacing:.1em }
+  h1 { font-size:2rem }
+  .site-width { width:calc(100% - 2rem) }
+  .action { padding-inline:1rem }
+  header a svg[viewBox="0 0 200 200"] { width:46px; height:46px }
+  header .site-width { width:calc(100% - 32px) }
+  header a > span.inline-flex { gap:10px }
+  footer { overflow-wrap:anywhere }
+}

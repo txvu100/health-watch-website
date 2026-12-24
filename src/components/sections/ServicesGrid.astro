@@ -1,5 +1,6 @@
 ---
 import ServiceCard from '../ui/ServiceCard.astro'
+import PhotoServiceCard from '../ui/PhotoServiceCard.astro'
 import { SERVICES } from '../../data/services'
 import { route } from '../../data/routes'
 
@@ -7,13 +8,20 @@ interface Props { lang?: 'en' | 'es'; preview?: boolean }
 const { lang = 'en', preview = false } = Astro.props
 const es = lang === 'es'
 const Heading = preview ? 'h2' : 'h1'
+const featured = ['blood-pressure-management', 'womens-primary-health', 'child-health-exams-immunizations']
+const cards = SERVICES.filter(s => !preview || featured.includes(s.slug))
 ---
 <section class="section site-width">
-  <div class="flex flex-wrap items-baseline justify-between gap-4 mb-8">
+  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-6 sm:mb-8">
     <Heading>{es ? 'Nuestros Servicios' : 'Our Services'}</Heading>
     {preview && <a class="link" href={route('services',lang)}>{es ? 'Ver todos los servicios' : 'View all services'} →</a>}
   </div>
-  <div class="grid md:grid-cols-2 gap-x-14">
-    {SERVICES.map(service => <ServiceCard {service} {lang} headingTag={preview ? 'h3' : 'h2'} detailed={!preview} />)}
+  <div class:list={['grid gap-5 lg:gap-6', preview ? 'md:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-3']}>
+    {cards.map(service => <PhotoServiceCard {service} {lang} {preview} />)}
   </div>
+  {preview && (
+    <div class="mt-7 grid md:grid-cols-2 gap-x-12">
+      {SERVICES.filter(s => !featured.includes(s.slug)).map(service => <ServiceCard {service} {lang} />)}
+    </div>
+  )}
 </section>

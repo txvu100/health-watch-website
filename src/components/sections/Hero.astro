@@ -12,16 +12,16 @@ const weekdays = CLINIC.hours.filter(h => h.opens24)
 const days = es ? [weekdays[0].dayEs,weekdays.at(-1)!.dayEs] : [weekdays[0].day,weekdays.at(-1)!.day]
 ---
 <section class="bg-ivory">
-  <div class="site-width grid items-center lg:grid-cols-[1fr_1.03fr] gap-9 xl:gap-16 py-10 lg:py-16">
+  <div class="site-width grid items-center lg:grid-cols-[1fr_1.03fr] gap-5 sm:gap-9 xl:gap-16 py-7 sm:py-10 lg:py-16">
     <div>
-      <p class="eyebrow mb-5">{es ? 'Medicina familiar en Oklahoma City' : 'Family medicine in Oklahoma City'}</p>
+      <p class="eyebrow mb-3 sm:mb-5">Oklahoma City, OK</p>
       <h1 class="text-[clamp(2.05rem,3.9vw,3.375rem)] tracking-[-.038em]">
-        {es ? 'Atención primaria y preventiva personalizada para toda su familia.' : 'Personalized primary and preventive care services for your whole family.'}
+        {es ? 'Atención primaria y preventiva para su familia' : 'Primary and preventive care for your family'}
       </h1>
-      <p class="lead my-6 max-w-xl">
+      <p class="lead my-4 sm:my-6 max-w-xl">
         {es
-          ? 'En Health Watch Medical Clinic, en Oklahoma City, facilitamos el acceso a la atención primaria y preventiva para usted y toda su familia.'
-          : 'At Health Watch Medical Clinic in Oklahoma City, we make primary and preventive care convenient for you and your whole family.'}
+          ? 'Le ofrecemos atención personalizada para sus consultas de rutina y cualquier inquietud de salud.'
+          : 'We offer personalized care for routine visits and new health concerns.'}
       </p>
       <AppointmentLinks {lang} />
     </div>
@@ -29,7 +29,7 @@ const days = es ? [weekdays[0].dayEs,weekdays.at(-1)!.dayEs] : [weekdays[0].day,
   </div>
 </section>
 <section class="border-y border-neutral-200" aria-label={es ? 'Planifique su visita' : 'Plan your visit'}>
-  <div class="site-width grid sm:grid-cols-2 lg:grid-cols-3 gap-y-6 py-8">
+  <div class="site-width grid sm:grid-cols-2 lg:grid-cols-3 gap-y-4 sm:gap-y-6 py-6 sm:py-8">
     <div class="visit">
       <Icon name="location" size={27} />
       <div>

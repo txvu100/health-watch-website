@@ -3,15 +3,14 @@ import Icon from './Icon.astro'
 import { CLINIC } from '../../data/clinic'
 import { route } from '../../data/routes'
 import { useTranslations, type Lang } from '../../data/translations'
-interface Props { lang: Lang; label?: string; notice?: string; helper?: string }
-const { lang, label, notice, helper } = Astro.props
+interface Props { lang: Lang; label?: string; helper?: string }
+const { lang, label, helper } = Astro.props
 const t = useTranslations(lang)
 ---
 <div>
-  <div class="flex items-center flex-wrap gap-x-7 gap-y-4">
-    <a href={route('contact',lang)} class="action"><Icon name="calendar" />{label ?? t.nav.bookAppointment}</a>
-    <a href={`tel:${CLINIC.phoneE164}`} class="link"><Icon name="phone" size={19} />{CLINIC.phone}</a>
+  <div class="flex flex-col md:flex-row items-center flex-wrap gap-x-7 gap-y-2">
+    <a href={route('contact',lang)} class="action w-full md:w-auto"><Icon name="calendar" />{label ?? t.nav.bookAppointment}</a>
+    <a href={`tel:${CLINIC.phoneE164}`} class="link min-h-11 whitespace-nowrap"><Icon name="phone" size={19} />{CLINIC.phone}</a>
   </div>
   {helper && <p class="mt-4 text-base">{helper}</p>}
-  <p class="text-[15px] leading-snug text-neutral-600 mt-4 max-w-md">{notice ?? t.appointmentNotice}</p>
 </div>

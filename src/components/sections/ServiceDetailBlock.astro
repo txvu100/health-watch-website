@@ -24,20 +24,13 @@ const appointmentHelper = appointment
     ? appointment.helperEs
     : appointment.helper
   : undefined
-const confirmationNotice = appointment
-  ? lang === 'es'
-    ? appointment.confirmationNoticeEs
-    : appointment.confirmationNotice
-  : lang === 'es'
-    ? 'Enviar una solicitud no confirma su cita. Nuestro personal se comunicará con usted para finalizar la programación.'
-    : 'Submitting this request does not confirm your appointment. Our staff will contact you to finalize scheduling.'
 ---
 
 <div class="grid lg:grid-cols-[1.55fr_1fr] items-center gap-9 lg:gap-16">
   <div>
     <h1>{title}</h1>
     <p class="lead my-6">{description}</p>
-    <AppointmentLinks {lang} label={appointmentLabel} helper={appointmentHelper} notice={confirmationNotice} />
+    <AppointmentLinks {lang} label={appointmentLabel} helper={appointmentHelper} />
   </div>
   <div class="lg:border-l border-neutral-200 lg:pl-10">
     <h2 class="text-2xl mb-4">{lang === 'es' ? 'Información sobre la consulta' : 'About your visit'}</h2>
