@@ -5,11 +5,12 @@ import { CLINIC } from '../../data/clinic'
 interface Props {
   size?: number
   withWordmark?: boolean
+  prominent?: boolean
   dark?: boolean
   class?: string
 }
 
-const { size = 40, withWordmark = true, dark = false, class: className } = Astro.props
+const { size = 40, withWordmark = true, prominent = false, dark = false, class: className } = Astro.props
 
 const clipId = `hw-disc-${randomUUID().slice(0, 8)}`
 ---
@@ -42,9 +43,13 @@ const clipId = `hw-disc-${randomUUID().slice(0, 8)}`
     </g>
   </svg>
   {withWordmark && (
-    <span class:list={['grid gap-1 leading-none', dark ? 'text-white' : 'text-navy']}>
-      <span class="font-display font-semibold text-[24px] lg:text-[27px] tracking-[-.04em]">Health Watch</span>
-      <span class="text-[11px] lg:text-xs font-semibold uppercase tracking-[.18em]">Medical Clinic</span>
+    <span class:list={[
+      'grid leading-none',
+      dark ? 'text-white' : 'text-navy',
+      prominent ? 'font-display font-bold tracking-[-.035em] text-[clamp(1.5625rem,7.6vw,2rem)]' : 'gap-1',
+    ]}>
+      <span class:list={{ 'font-display font-semibold text-[24px] lg:text-[27px] tracking-[-.04em]': !prominent }}>Health Watch</span>
+      <span class:list={{ 'text-[11px] lg:text-xs font-semibold uppercase tracking-[.18em]': !prominent }}>Medical Clinic</span>
     </span>
   )}
 </span>

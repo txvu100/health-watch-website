@@ -15,8 +15,8 @@ const currentPath = Astro.url.pathname
     {lang === 'es' ? 'Ir al contenido principal' : 'Skip to main content'}
   </a>
   <UtilityBar {lang} {esPath} {enPath} />
-  <div class="site-width flex items-center justify-between gap-4 py-3.5 lg:py-5">
-    <a href={route('home', lang)} class="flex shrink-0"><Logo size={54} /></a>
+  <div class="site-width flex items-center justify-between gap-2 sm:gap-4 py-3.5 lg:py-5">
+    <a href={route('home', lang)} class="flex shrink-0"><Logo size={54} prominent /></a>
     <nav class="hidden xl:flex items-center gap-7" aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}>
       {NAV_KEYS.map(key => {
         const href = route(key, lang)

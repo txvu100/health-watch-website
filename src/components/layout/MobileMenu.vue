@@ -103,7 +103,7 @@ onBeforeUnmount(() => {
         :aria-label="lang === 'es' ? 'Menú' : 'Menu'" class="fixed top-0 right-0 bottom-0 w-72 max-w-full overflow-auto bg-white z-50 xl:hidden shadow-2xl flex flex-col"
       >
         <div class="flex items-center justify-between p-5 bg-primary">
-          <span class="text-white font-display font-extrabold text-lg tracking-[-0.4px]">Health Watch</span>
+          <span class="text-white font-display font-bold text-2xl leading-none tracking-[-.035em] text-balance">{{ CLINIC.name }}</span>
           <button
             @click="close"
             :aria-label="t.nav.closeMenu"
