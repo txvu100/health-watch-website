@@ -92,7 +92,9 @@ function requireAccessibleIconsAndRequestCtas(html, file) {
 const requiredPages = [
   'careers/index.html', 'es/empleos/index.html',
   'blog/index.html', 'es/blog/index.html',
-  'blog/preparing-for-your-first-visit/index.html', 'es/blog/como-prepararse-para-su-primera-visita/index.html',
+  ...(process.env.CMS_FEED ? [] : [
+    'blog/preparing-for-your-first-visit/index.html', 'es/blog/como-prepararse-para-su-primera-visita/index.html',
+  ]),
   'terms/index.html', 'accessibility/index.html', 'nondiscrimination/index.html',
   'notice-of-privacy-practices/index.html', 'es/terminos/index.html',
   'es/accesibilidad/index.html', 'es/no-discriminacion/index.html',

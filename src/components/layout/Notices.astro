@@ -1,0 +1,29 @@
+---
+import { notices } from '../../data/blog'
+import type { Lang } from '../../data/translations'
+
+interface Props { lang: Lang }
+const { lang } = Astro.props
+---
+{notices.map((item) => (
+  <div hidden data-hours-notice data-from={item.start} data-through={item.end}
+    class="bg-primary-dark text-white py-3 text-center">
+    <p class="site-width">{item[lang]}</p>
+  </div>
+))}
+{notices.length > 0 && (
+  <script is:inline>
+    // Check clinic dates in the browser so banners expire without another build.
+    (() => {
+      const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Chicago' })
+      function refreshNotices() {
+        const today = date.format(new Date())
+        document.querySelectorAll('[data-hours-notice]').forEach((item) => {
+          item.hidden = today < item.dataset.from || today > item.dataset.through
+        })
+      }
+      refreshNotices()
+      setInterval(refreshNotices, 60000)
+    })()
+  </script>
+)}

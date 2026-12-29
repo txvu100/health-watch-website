@@ -3,6 +3,26 @@ import vue from '@astrojs/vue'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 
+async function readFeed(endpoint) {
+  if (!endpoint) return null
+  const response = await fetch(endpoint, { signal: AbortSignal.timeout(15000) })
+  if (!response.ok) throw new Error(`CMS feed unavailable (${response.status})`)
+  const feed = await response.json()
+  if (!Array.isArray(feed.posts) || !Array.isArray(feed.notices)) throw new Error('Invalid CMS feed')
+  for (const post of feed.posts) {
+    for (const article of [post.en, post.es]) {
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(article.slug)) throw new Error('Invalid CMS slug')
+    }
+    for (const url of [post.pdf, post.cover]) {
+      if (url && !url.startsWith(endpoint + '/')) throw new Error('Invalid CMS file URL')
+    }
+    if (post.video && !/^https:\/\/(www\.youtube-nocookie\.com\/embed|player\.vimeo\.com\/video)\/[\w-]+$/.test(post.video)) {
+      throw new Error('Invalid video URL')
+    }
+  }
+  return feed
+}
+
 export default defineConfig({
   site: 'https://healthwatchclinic.com',
   // Directory output (Astro's default) emits /about/index.html, which every
@@ -34,6 +54,7 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    define: { __CMS_FEED__: JSON.stringify(await readFeed(process.env.CMS_FEED)) },
   },
   i18n: {
     defaultLocale: 'en',

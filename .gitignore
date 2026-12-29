@@ -7,3 +7,7 @@ node_modules/
 
 # Claude Code local overrides (launch.json is intentionally tracked)
 .claude/settings.local.json
+
+# Published CMS snapshot for local Astro preview only
+/src/data/cms-local.json
+/src/data/cms-local.json.tmp
