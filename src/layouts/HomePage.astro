@@ -2,10 +2,9 @@
 import BaseLayout from './BaseLayout.astro'
 import Hero from '../components/sections/Hero.astro'
 import InsuranceStrip from '../components/sections/InsuranceStrip.astro'
-import ServicesGrid from '../components/sections/ServicesGrid.astro'
-import MissionBand from '../components/sections/MissionBand.astro'
+import HomeServices from '../components/sections/HomeServices.astro'
+import HomeHighlights from '../components/sections/HomeHighlights.astro'
 import LocationMap from '../components/sections/LocationMap.astro'
-import CallToAction from '../components/sections/CallToAction.astro'
 import FAQ from '../components/sections/FAQ.astro'
 import { HOMEPAGE_FAQS, HOMEPAGE_FAQS_ES } from '../data/faq'
 import { CLINIC } from '../data/clinic'
@@ -38,13 +37,22 @@ const faqSchema = {
   schemas={[faqSchema]}
 >
   <Hero {lang} />
-  <ServicesGrid {lang} preview />
-  <MissionBand {lang} home />
+  <HomeServices {lang} />
+  <HomeHighlights {lang} />
   <InsuranceStrip {lang} />
+  <section class="bg-mist">
+    <div class="site-width py-8 flex flex-wrap items-center justify-between gap-5">
+      <div>
+        <h2 class="text-3xl">{es ? 'Opiniones de nuestros pacientes' : 'What our patients say'}</h2>
+        <p class="text-neutral-600 mt-2">{es ? 'Consulte las reseñas públicas de nuestra clínica en Google Maps.' : 'Read patient reviews on our Google Maps listing.'}</p>
+      </div>
+      <a href={CLINIC.mapsListingUrl} class="link">{es ? 'Leer reseñas en Google' : 'Read our Google reviews'} →</a>
+    </div>
+  </section>
   <section class="site-width section split">
     <h2>{useTranslations(lang).faq.heading}</h2>
     <FAQ {faqs} />
   </section>
   <LocationMap {lang} />
-  <CallToAction {lang} />
+
 </BaseLayout>

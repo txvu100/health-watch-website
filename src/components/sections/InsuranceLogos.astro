@@ -14,10 +14,10 @@ const insurers = [
   { name: 'SoonerCare / Medicaid', file: 'medicaid.jpg' },
 ]
 ---
-<div class="grid grid-cols-2 sm:grid-cols-3 gap-y-6 gap-x-4" aria-label={lang === 'es' ? 'Compañías y programas de seguros' : 'Insurance companies and programs'}>
+<div class="flex flex-wrap justify-center gap-y-5 gap-x-4" aria-label={lang === 'es' ? 'Compañías y programas de seguros' : 'Insurance companies and programs'}>
   {insurers.map(insurer => (
-    <div class="flex flex-col items-center justify-center gap-2 bg-white">
-      <img src={`/images/insurance/${insurer.file}`} alt={insurer.name} width="300" height="214" loading="lazy" decoding="async" class="w-full h-24 object-contain" />
+    <div class="w-[calc(50%-1rem)] sm:w-[calc(33.33%-1rem)] lg:w-[calc(20%-1rem)] flex flex-col items-center justify-center gap-2 bg-white">
+      <img src={`/images/insurance/${insurer.file}`} alt={insurer.name} width="300" height="214" loading="lazy" decoding="async" class="w-full h-20 object-contain" />
       <p class="text-base text-neutral-700 text-center">{insurer.name}</p>
     </div>
   ))}

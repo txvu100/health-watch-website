@@ -197,7 +197,19 @@ for (const spanish of [false, true]) {
   }
   const videoPage = path.join(outputDir, spanish ? 'es/telemedicina/index.html' : 'telemedicine/index.html')
   const video = await readFile(videoPage, 'utf8')
-  requireText(video, spanish ? 'Cómo funciona' : 'How it works', videoPage)
+  for (const text of spanish
+    ? ['Cómo solicitar una consulta virtual', 'Pacientes nuevos', 'Pacientes actuales', 'Debe estar físicamente en Oklahoma', 'confirmación de la clínica']
+    : ['How to Request a Virtual Visit', 'New Patients', 'Established Patients', 'physically in Oklahoma', 'clinic review and confirmation']
+  ) requireText(video, text, videoPage)
+  rejectText(video, /new-patient visits.*still require|visitas de pacientes nuevos.*requieren atención/i, videoPage)
+  requireLinkDestination(video, 'Apple App Store', 'https://apps.apple.com/us/app/healow/id595012291', videoPage)
+  requireLinkDestination(video, 'Google Play', 'https://play.google.com/store/apps/details?id=com.ecw.healow', videoPage)
+  requireLinkDestination(video, spanish ? 'Acceder al portal' : 'Access Patient Portal', 'https://mycw28.eclinicalweb.com/portal2846/jsp/100mp/login_otp.jsp', videoPage)
+  const contactPage = path.join(outputDir, spanish ? 'es/contacto/index.html' : 'contact/index.html')
+  const contact = await readFile(contactPage, 'utf8')
+  requireLinkDestination(contact, spanish ? 'Llame para solicitar una cita' : 'Call to request an appointment', 'tel:+14059491552', contactPage)
+  requireText(contact, spanish ? 'No envíe información médica' : 'Do not send medical information', contactPage)
+  rejectText(contact, /EXAMPLE NOTICE|\[holiday\/date\]/i, contactPage)
   requireText(video, 'id="telemedicine-guide"', videoPage)
 }
 
@@ -213,8 +225,8 @@ for (const page of ['services/telemedicine/index.html', 'es/servicios/telemedici
 requireLinkDestination(home, 'Patient Portal – Sign In', 'https://mycw28.eclinicalweb.com/portal2846/jsp/100mp/login_otp.jsp', path.join(outputDir, 'index.html'))
 requireLinkDestination(spanishHome, 'Portal del Paciente – Iniciar sesión', 'https://mycw28.eclinicalweb.com/portal2846/jsp/100mp/login_otp.jsp', path.join(outputDir, 'es/index.html'))
 for (const [html, expected] of [
-  [home, ['Request an Appointment', 'href="/contact/"', 'Payment options', 'Medicaid (SoonerCare)', 'SoonerCare (Medicaid)']],
-  [spanishHome, ['Solicitar una cita', 'href="/es/contacto/"', 'Formas de pago', 'Medicaid (SoonerCare)', 'SoonerCare (Medicaid)']],
+  [home, ['Request an Appointment', 'href="/contact/"', 'Compassionate primary care for every stage of life.', 'Medicaid (SoonerCare)', 'SoonerCare (Medicaid)']],
+  [spanishHome, ['Solicitar una cita', 'href="/es/contacto/"', 'Atención primaria con calidez en cada etapa de la vida.', 'Medicaid (SoonerCare)', 'SoonerCare (Medicaid)']],
 ]) for (const text of expected) requireText(html, text, html === home ? path.join(outputDir, 'index.html') : path.join(outputDir, 'es/index.html'))
 
 for (const [html, prefix, anchor] of [[home, '', 'insurance'], [spanishHome, 'es/', 'seguros']]) {
@@ -236,8 +248,14 @@ for (const [html, prefix, anchor] of [[home, '', 'insurance'], [spanishHome, 'es
   const photo = html.match(/<img [^>]*src="([^"]*clinic-exterior[^"]*)"/)?.[1]
   if (!photo) throw new Error(`Missing clinic photo in ${file}`)
   const aboutHtml = await readFile(about, 'utf8')
-  requireText(aboutHtml, `src="${photo}"`, about)
-  requireText(aboutHtml, prefix ? 'Atención en la que puede confiar' : 'Care you can count on', about)
+  rejectText(aboutHtml, /<img [^>]*clinic-exterior/, about)
+  if (!/<img [^>]*physicals[.]/.test(aboutHtml)) throw new Error('Expected the clinician and patient photo in ' + about)
+  const aboutMain = aboutHtml.split('<main')[1].split('</main>')[0]
+  rejectText(aboutMain, /Oklahoma City/, about)
+  for (const heading of prefix ? ['Quiénes somos', 'Nuestro enfoque', 'Atención inclusiva', 'Seguros y formas de pago']
+    : ['Who We Are', 'Our Approach', 'Inclusive Care', 'Insurance &amp; Payment']) requireText(aboutMain, heading, about)
+  requireText(html, prefix ? 'Leer reseñas en Google' : 'Read our Google reviews', file)
+  requireText(html, 'https://www.linkedin.com/company/health-watch-clinic', file)
   rejectText(aboutHtml, /"@type"\s*:\s*"(?:Physician|Person)"/, about)
 }
 

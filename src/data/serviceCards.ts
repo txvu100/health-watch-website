@@ -64,7 +64,7 @@ export const serviceCards: Record<string, Card> = {
   },
   telemedicine: {
     photo: telemedicine, position: '50% 28%',
-    en: 'Video visits for follow-ups and other concerns when appropriate.',
-    es: 'Consultas por video para seguimiento y otros motivos cuando sea apropiado.',
+    en: 'Video visits for new and established patients, subject to clinic confirmation.',
+    es: 'Consultas por video para pacientes nuevos y actuales, con confirmación de la clínica.',
   },
 }

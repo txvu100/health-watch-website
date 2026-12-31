@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets'
+import telemedicine from '../../assets/images/services/telemedicine.webp'
+import clinic from '../../assets/images/services/physicals.webp'
+import { route } from '../../data/routes'
+import type { Lang } from '../../data/translations'
+import Icon from '../ui/Icon.astro'
+const { lang } = Astro.props as { lang: Lang }
+const es = lang === 'es'
+const features = [
+  {
+    image: telemedicine,
+    title: es ? 'Telemedicina' : 'Telemedicine',
+    copy: es ? 'Los pacientes nuevos y actuales pueden solicitar una consulta por video. La clínica revisará su solicitud.' : 'New and established patients can request a video visit. The clinic will review your request.',
+    label: es ? 'Cómo solicitar una consulta' : 'Explore telemedicine',
+    href: route('telemedicine', lang),
+  },
+  {
+    image: clinic,
+    title: es ? 'Nuestra clínica' : 'About our clinic',
+    copy: es ? 'Somos una clínica independiente de atención primaria. Escuchamos sus inquietudes y apoyamos a su familia.' : 'We’re an independent primary care clinic. We listen to your concerns and support your family.',
+    label: es ? 'Conozca nuestra clínica' : 'Learn about our clinic',
+    href: route('about', lang),
+  },
+]
+---
+<section class="bg-mist">
+  <div class="site-width grid lg:grid-cols-2 gap-6 lg:gap-10 py-10">
+    {features.map(feature => (
+      <div class="grid sm:grid-cols-[1fr_1.6fr] gap-5 items-center">
+        <Image src={feature.image} widths={[240,420,640,900]} sizes="(min-width:1024px) 210px, (min-width:640px) 32vw, 94vw"
+          alt="" loading="lazy" class="w-full h-44 sm:h-full object-cover object-[50%_30%] rounded-lg" />
+        <div class="sm:py-3">
+          <h2 class="text-3xl">{feature.title}</h2>
+          <p class="text-neutral-600 my-2">{feature.copy}</p>
+          <a class="link" href={feature.href}>{feature.label}<Icon name="arrow" size={18} /></a>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

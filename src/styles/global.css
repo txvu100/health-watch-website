@@ -70,3 +70,11 @@
   header a > span.inline-flex { gap:10px }
   footer { overflow-wrap:anywhere }
 }
+
+@layer components {
+  .action.outline-action { color:var(--color-primary); background:white; box-shadow:inset 0 0 0 1.5px currentColor }
+  .action.outline-action:hover { background:var(--color-mist); color:var(--color-primary-dark) }
+  .information-panel { border:1px solid var(--color-neutral-200); border-radius:.6rem; padding:clamp(1.2rem,2.35vw,2rem); background:white }
+  .information-panel h2,.information-panel h3 { font-size:clamp(1.45rem,2vw,1.85rem); margin-bottom:.8rem }
+  .emergency-note { padding:1rem; text-align:center; background:#fff2f1; color:#862732; border-radius:.5rem; font-weight:600 }
+}

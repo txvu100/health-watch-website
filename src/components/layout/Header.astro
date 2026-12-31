@@ -1,4 +1,5 @@
 ---
+import { CLINIC } from '../../data/clinic'
 import MobileMenu from './MobileMenu.vue'
 import Logo from '../ui/Logo.astro'
 import UtilityBar from './UtilityBar.astro'
@@ -15,9 +16,9 @@ const currentPath = Astro.url.pathname
     {lang === 'es' ? 'Ir al contenido principal' : 'Skip to main content'}
   </a>
   <UtilityBar {lang} {esPath} {enPath} />
-  <div class="site-width flex items-center justify-between gap-2 sm:gap-4 py-2 sm:py-3 lg:py-5">
+  <div class="site-width flex items-center justify-between gap-2 sm:gap-4 py-2 sm:py-3 lg:py-4">
     <a href={route('home', lang)} class="flex min-w-0"><Logo size={54} prominent /></a>
-    <nav class="hidden xl:flex items-center gap-5" aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}>
+    <nav class="hidden xl:flex items-center gap-4" aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}>
       {NAV_KEYS.map(key => {
         const href = route(key, lang)
         const active = currentPath === href || (key !== 'home' && currentPath.startsWith(href))
@@ -27,8 +28,9 @@ const currentPath = Astro.url.pathname
         </a>
       })}
     </nav>
-    <div class="flex items-center gap-3 xl:gap-0">
-      <a class="action hidden sm:inline-flex text-base" href={route('contact', lang)}>{t.nav.bookAppointment}</a>
+    <div class="flex items-center gap-3 xl:gap-2">
+      <a class="action outline-action hidden xl:inline-flex text-base px-4" href={CLINIC.patientPortalUrl}>{t.nav.patientPortal}</a>
+      <a class="action hidden sm:inline-flex text-base px-4" href={route('contact', lang)}>{lang === 'es' ? 'Citas' : 'Appointments'}</a>
       <MobileMenu client:load {lang} />
     </div>
   </div>

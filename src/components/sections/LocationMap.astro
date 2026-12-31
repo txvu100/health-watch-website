@@ -10,9 +10,10 @@ const es = lang === 'es'
 <section class="bg-ivory border-t border-neutral-200" id="location">
   <div class="site-width section grid lg:grid-cols-[.85fr_1.15fr] gap-10 lg:gap-20">
     <div>
-      <h2>{es ? 'Visítenos' : 'Visit us'}</h2>
+      <h2>{es ? 'Visite Health Watch Medical Clinic' : 'Visit Health Watch Medical Clinic'}</h2>
       <p class="mt-4">{CLINIC.address.full}</p>
-      <a class="link" href={CLINIC.mapsDirectionsUrl}>{es ? 'Cómo llegar' : 'Get directions'} →</a>
+      <p><a class="link" href={`tel:${CLINIC.phoneE164}`}>{es ? 'Llame al' : 'Call'} {CLINIC.phone}</a></p>
+      <a class="link mt-2" href={CLINIC.mapsDirectionsUrl}>{es ? 'Cómo llegar' : 'Get directions'} →</a>
       <h3 class="mt-7 mb-2">{es ? 'Horario de atención' : 'Clinic hours'}</h3>
       <HoursTable {lang} />
     </div>

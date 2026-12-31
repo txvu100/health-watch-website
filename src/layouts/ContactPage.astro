@@ -30,49 +30,45 @@ const breadcrumbSchema = {
   esPath={esPathFor('contact')}
   schemas={[breadcrumbSchema]}
 >
-  <section class="intro">
-    <div class="site-width section grid lg:grid-cols-[1.35fr_1fr] gap-10 lg:gap-24">
-      <div>
-        <p class="eyebrow mb-5">{es ? 'Contáctenos' : 'Contact us'}</p>
-        <h1>{es ? 'Solicitar una cita' : 'Request an appointment'}</h1>
-        <p class="lead mt-5">{es ? 'Llame a recepción para solicitar una cita, consultar la disponibilidad o resolver dudas sobre su seguro.' : 'Call our front desk to request a visit, check availability or ask about your insurance.'}</p>
-        <a href={`tel:${CLINIC.phoneE164}`} class="action mt-6 w-full md:w-auto"><Icon name="phone" />{es ? 'Llame al' : 'Call'} {CLINIC.phone}</a>
-        <p class="mt-4 text-base text-neutral-600 max-w-md">{t.appointmentNotice}</p>
-        <p class="mt-5">{es ? 'Por lo general, contamos con personal que habla español para ayudarle durante su visita.' : 'Spanish-speaking staff are usually available to help during your visit.'}</p>
-      </div>
-      <div>
-        <h2 class="text-3xl mb-3">{es ? 'Horario de atención' : 'Clinic hours'}</h2>
-        <HoursTable {lang} />
-      </div>
-    </div>
-  </section>
-  <section class="site-width section grid lg:grid-cols-2 gap-10 lg:gap-20">
-    <div>
-      <h2>{es ? 'Visítenos' : 'Visit us'}</h2>
-      <p class="mt-4">{CLINIC.address.full}</p>
-      <a class="link mt-2" href={CLINIC.mapsDirectionsUrl}>{es ? 'Cómo llegar' : 'Get directions'} →</a>
-      <h3 class="mt-8 mb-3">{es ? '¿Viene sin cita?' : 'Walking in?'}</h3>
-      <ul class="points text-neutral-600">
-        <li>{es ? 'Atendemos sin cita durante el horario habitual. La disponibilidad y los tiempos de espera varían.' : 'Walk-ins are welcome during regular business hours. Availability and wait times vary.'}</li>
-        <li>{es ? 'Traiga una identificación con foto y su tarjeta de seguro, si tiene.' : 'Bring a photo ID and your insurance card if you have one.'}</li>
-        <li>{es ? 'No se requiere número de seguro social ni estatus migratorio para ser atendido.' : 'You do not need a Social Security number or proof of immigration status to receive care.'}</li>
-      </ul>
-      <a class="link mt-4" href={es ? '/es/#seguros' : '/#insurance'}>{es ? 'Seguros y formas de pago' : 'Insurance and payment options'} →</a>
-    </div>
-    <ClinicMap {lang} />
-  </section>
   <section class="bg-mist">
-    <div class="site-width section grid md:grid-cols-2 gap-8 lg:gap-20">
+    <div class="site-width py-9 sm:py-12 flex flex-wrap items-center justify-between gap-6">
       <div>
-        <h2 class="text-3xl">{t.nav.patientPortal}</h2>
-        <p class="my-4">{es ? 'Acceda a sus registros, solicite resurtidos y envíe mensajes a su equipo de atención.' : 'View your records, request refills and message your care team.'}</p>
-        <a class="link" href={CLINIC.patientPortalUrl}>{t.nav.patientPortalSignIn} <Icon name="external" /></a>
+        <h1>{es ? 'Contáctenos' : 'Contact Us'}</h1>
+        <p class="lead mt-3">{es ? 'Le ayudamos con citas, preguntas e indicaciones para llegar.' : 'We are here to help with appointments, questions and directions.'}</p>
       </div>
-      <div>
-        <h2 class="text-3xl">{es ? 'Consultas generales' : 'General inquiries'}</h2>
-        <p class="my-4">{es ? 'No envíe información médica, números de seguro ni otros datos sensibles por correo electrónico. Llámenos para hablar de estos temas.' : 'Please do not send medical details, insurance numbers or other sensitive information by email. Call us to discuss these matters.'}</p>
-        <a class="link" href={`mailto:${CLINIC.email}`}>{CLINIC.email}</a>
-      </div>
+      <a href={`tel:${CLINIC.phoneE164}`} class="action w-full sm:w-auto">
+        <Icon name="phone" />{es ? 'Llame para solicitar una cita' : 'Call to request an appointment'}
+      </a>
     </div>
   </section>
+  <div class="site-width py-8 sm:py-12 grid md:grid-cols-2 gap-5">
+    <section class="information-panel">
+      <h2>{es ? 'Contacto y horario de atención' : 'Contact & Office Hours'}</h2>
+      <a href={`tel:${CLINIC.phoneE164}`} class="link text-xl"><Icon name="phone" />{CLINIC.phone}</a>
+      <p class="mt-1 mb-3">{CLINIC.address.full}</p>
+      <HoursTable {lang} />
+      <p class="mt-4 text-base text-neutral-600">{t.appointmentNotice}</p>
+      <a class="link mt-3" href={route('home',lang) + (es ? '#seguros' : '#insurance')}>{es ? 'Seguros y formas de pago' : 'Insurance and payment options'} →</a>
+    </section>
+    <section class="information-panel flex flex-col">
+      <h2>{es ? 'Cómo llegar a la clínica' : 'Find Our Clinic'}</h2>
+      <div class="grow grid"><ClinicMap {lang} /></div>
+      <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a class="action" href={CLINIC.mapsDirectionsUrl}><Icon name="location" />{es ? 'Cómo llegar' : 'Get directions'}</a>
+        <a class="link" href={CLINIC.mapsListingUrl}>{es ? 'Abrir en Google Maps' : 'Open in Google Maps'} <Icon name="external" /></a>
+      </div>
+    </section>
+    <section class="information-panel">
+      <h2>{t.nav.patientPortal}</h2>
+      <p class="mb-5 text-neutral-600">{es ? 'Consulte su historial médico, solicite resurtidos de medicamentos y envíe mensajes seguros a su equipo de atención.' : 'View medical records, request refills and securely message your care team.'}</p>
+      <a class="action" href={CLINIC.patientPortalUrl}>{t.nav.patientPortalSignIn} <Icon name="external" /></a>
+    </section>
+    <section class="information-panel">
+      <h2>{es ? 'Consultas generales' : 'General Inquiries'}</h2>
+      <p>{es ? 'Para preguntas administrativas o de carácter no médico, escriba a' : 'For nonmedical and administrative questions, email'}</p>
+      <a class="link my-2 break-all" href={`mailto:${CLINIC.email}`}>{CLINIC.email}</a>
+      <p class="text-base text-neutral-600">{es ? 'No envíe información médica, números de seguro ni otros datos confidenciales por correo electrónico.' : 'Do not send medical information, insurance numbers or other sensitive information by email.'}</p>
+    </section>
+    <p class="emergency-note md:col-span-2">{es ? 'En caso de emergencia médica, llame al 911. No use el correo electrónico ni el portal del paciente para emergencias.' : 'For medical emergencies, call 911. Do not use email or the patient portal for emergencies.'}</p>
+  </div>
 </BaseLayout>

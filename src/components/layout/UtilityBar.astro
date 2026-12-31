@@ -11,11 +11,12 @@ const bilingual = !esPath && !enPath
 const enHref = bilingual ? '#english' : lang === 'en' ? current : withSlash(enPath || '/')
 const esHref = bilingual ? '#espanol' : lang === 'es' ? current : withSlash('/es' + esPath)
 ---
-<div class="bg-primary text-white text-sm sm:text-[15px]">
+<div class="bg-navy text-white text-sm sm:text-[15px]">
   <div class="site-width flex items-center justify-between gap-2 min-h-11 sm:py-2">
-    <div class="hidden md:flex items-center gap-6">
+    <div class="hidden md:flex items-center gap-6 whitespace-nowrap">
       <a href={`tel:${CLINIC.phoneE164}`} class="flex items-center gap-2 hover:underline"><Icon name="phone" size={16} />{CLINIC.phone}</a>
       <a href={CLINIC.mapsDirectionsUrl} class="hidden lg:flex items-center gap-2 hover:underline"><Icon name="location" size={16} />{CLINIC.address.full}</a>
+      <span class="hidden xl:inline">{lang === 'es' ? 'Lun–vie' : 'Mon–Fri'} {CLINIC.hours[0].open} – {CLINIC.hours[0].close} · {lang === 'es' ? 'Atención en español según disponibilidad' : 'Spanish-speaking staff when available'}</span>
     </div>
     <div class="flex flex-wrap items-center justify-between gap-x-1 md:gap-7 w-full md:w-auto">
       <nav class="flex items-center gap-1 sm:gap-2.5" aria-label={lang === 'es' ? 'Cambiar idioma' : 'Change language'}>
@@ -23,7 +24,7 @@ const esHref = bilingual ? '#espanol' : lang === 'es' ? current : withSlash('/es
         <span class="text-white/50" aria-hidden="true">/</span>
         <a href={esHref} hreflang="es" lang="es" aria-current={!bilingual && lang === 'es' ? 'true' : undefined} class="inline-flex items-center min-h-11 sm:min-h-0 hover:underline aria-current:font-bold">Español</a>
       </nav>
-      <a href={CLINIC.patientPortalUrl} class="hidden sm:flex items-center gap-1.5 font-semibold hover:underline">
+      <a href={CLINIC.patientPortalUrl} class="hidden sm:flex xl:hidden items-center gap-1.5 font-semibold hover:underline">
         <Icon name="user" size={16} />{t.nav.patientPortalSignIn}<Icon name="external" size={15} />
       </a>
       <a href={CLINIC.patientPortalUrl} class="sm:hidden min-h-11 flex items-center gap-1 font-semibold"><Icon name="user" size={15} />{t.nav.patientPortal}</a>

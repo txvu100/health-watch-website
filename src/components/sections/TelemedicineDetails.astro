@@ -2,26 +2,30 @@
 import FAQ from './FAQ.astro'
 import { getService } from '../../data/services'
 import type { Lang } from '../../data/translations'
-interface Props { lang: Lang }
-const { lang } = Astro.props
+const { lang } = Astro.props as { lang: Lang }
 const es = lang === 'es'
 const service = getService('telemedicine')!
 const topics = es
-  ? ['Resfriados, gripe y enfermedades leves','Consultas de seguimiento cuando sean apropiadas','Detección de salud mental y conversaciones sobre referencias','Revisión de resultados de laboratorio','Preguntas médicas generales']
-  : ['Cold, flu and minor illness','Follow-up visits when appropriate','Mental health screening and referral discussions','Reviewing lab results','General medical questions']
+  ? ['Enfermedades leves y alergias', 'Algunas afecciones de la piel', 'Revisión de medicamentos', 'Control del peso', 'Control de enfermedades crónicas', 'Consultas de salud mental', 'Consultas de seguimiento', 'Revisión de resultados de laboratorio']
+  : ['Minor illnesses and allergies', 'Certain skin conditions', 'Medication reviews', 'Weight management consultations', 'Chronic disease management', 'Mental health consultations', 'Follow-up visits', 'Lab result reviews']
 ---
 <section class="bg-ivory border-y border-neutral-200">
-  <div class="site-width section grid lg:grid-cols-2 gap-10 lg:gap-20">
-    <div>
-      <h2 class="text-3xl mb-5">{es ? 'Cuándo usar la telemedicina' : 'What you can use it for'}</h2>
-      <ul class="points text-neutral-600">{topics.map(topic => <li>{topic}</li>)}</ul>
+  <div class="site-width py-10">
+    <h2>{es ? '¿Es la telemedicina adecuada para usted?' : 'Is Telemedicine Right for You?'}</h2>
+    <div class="grid lg:grid-cols-[1.5fr_1fr] mt-6 gap-7">
+      <div>
+        <h3>{es ? 'Motivos habituales para una consulta virtual' : 'Common reasons for a virtual visit'}</h3>
+        <ul class="mt-4 grid sm:grid-cols-2 gap-x-8 gap-y-2 list-disc pl-5 text-neutral-600">
+          {topics.map(topic => <li>{topic}</li>)}
+        </ul>
+      </div>
+      <div class="note rounded-r-lg">
+        <h3>{es ? 'Información importante' : 'Important information'}</h3>
+        <p class="mt-3">{es ? 'Debe estar físicamente en Oklahoma durante la consulta.' : 'You must be physically in Oklahoma at the time of your visit.'}</p>
+        <p class="mt-2">{es ? 'La clínica revisará su solicitud y le avisará si necesita un examen presencial o pruebas adicionales.' : 'The clinic will review your request and let you know if you need an in-person exam or tests.'}</p>
+      </div>
     </div>
-    <div>
-      <h2 class="text-3xl mb-5">{es ? 'Cuándo acudir a la clínica' : 'Some visits are better in person'}</h2>
-      <p class="text-neutral-600">{es
-        ? 'Las consultas que requieren un examen físico o un procedimiento, como los exámenes de inmigración, la mayoría de las consultas de bienestar infantil y las visitas de pacientes nuevos, requieren atención en la clínica. Le avisaremos si es su caso.'
-        : "Conditions requiring a physical exam or in-person procedures — like immigration exams, most well-child checkups, and new-patient visits — still require an office visit. We'll let you know if that's the case for you."}</p>
-    </div>
+    <p class="emergency-note mt-7">{es ? 'En caso de emergencia médica, llame al 911. La telemedicina no es para emergencias.' : 'For medical emergencies, call 911. Telemedicine is not for emergencies.'}</p>
   </div>
 </section>
 <section class="site-width section split">

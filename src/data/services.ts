@@ -1007,27 +1007,23 @@ Ya sea que necesite una vacuna estacional contra la influenza, un refuerzo de ru
     title: 'Telemedicine in Oklahoma City',
     titleEs: 'Telemedicina en Oklahoma City',
     shortDescription:
-      'Video visits may be available for follow-ups and other appropriate care when an in-person examination is not clinically necessary.',
+      'New and established patients can request a video visit. The clinic reviews each request before confirming the appointment.',
     shortDescriptionEs:
-      'Las consultas por video pueden estar disponibles para seguimientos y otra atención apropiada cuando no sea clínicamente necesario un examen en persona.',
-    description: `Video visits may be available for established and other appropriate care when clinically appropriate.
+      'Los pacientes nuevos y actuales pueden solicitar una consulta por video. La clínica revisa cada solicitud antes de confirmar la cita.',
+    description: `New and established patients can request a video visit through Healow. Established patients can also use the Patient Portal provided by the clinic. For instructions, see our [Telemedicine page](/telemedicine/).
 
-Telemedicine availability depends on the patient’s location, medical condition, and whether an in-person examination is clinically necessary. A provider will determine whether a video visit is appropriate.
+You must be in Oklahoma at the time of the visit. The clinic will review your request and let you know whether you need an in-person exam or tests. Wait for confirmation before joining your appointment.
 
-Once the clinic confirms your appointment, you can join through the Healow app or Patient Portal. The clinic must provide Patient Portal access before you can use it. For step-by-step instructions, see our [Telemedicine page](/telemedicine/). A smartphone, tablet, or computer with a camera and microphone may be needed.
+Call **(405) 949-1552** if you need help registering or requesting a visit. For medical emergencies, call 911.`,
+    descriptionEs: `Los pacientes nuevos y actuales pueden solicitar una consulta por video a través de Healow. Los pacientes actuales también pueden usar el portal que les asignó la clínica. Consulte las instrucciones en nuestra [página de Telemedicina](/es/telemedicina/).
 
-To request a telemedicine appointment, call us at **(405) 949-1552**. Spanish-speaking staff are usually available to help you communicate during your video visit.`,
-    descriptionEs: `Las consultas por video pueden estar disponibles para atención establecida y otra atención apropiada cuando sean clínicamente adecuadas.
+Debe estar en Oklahoma durante la consulta. La clínica revisará su solicitud y le avisará si necesita un examen presencial o pruebas adicionales. Espere la confirmación antes de conectarse.
 
-La disponibilidad de telemedicina depende de la ubicación del paciente, su condición médica y de si es clínicamente necesario un examen en persona. Un proveedor determinará si una consulta por video es apropiada.
-
-Una vez que la clínica confirme su cita, puede conectarse mediante la aplicación Healow o el Portal del Paciente. La clínica debe proporcionarle acceso al portal antes de que pueda usarlo. Consulte las instrucciones en nuestra [página de Telemedicina](/es/telemedicina/). Es posible que necesite un teléfono, una tableta o una computadora con cámara y micrófono.
-
-Para solicitar una consulta de telemedicina, llámenos al **(405) 949-1552**. Por lo general, contamos con personal que habla español para ayudarle a comunicarse durante su consulta.`,
+Llame al **(405) 949-1552** si necesita ayuda para registrarse o solicitar una cita. En caso de emergencia médica, llame al 911.`,
     metaDescription:
-      'Telemedicine availability in Oklahoma City, OK. Video visits may be available when clinically appropriate. Call (405) 949-1552.',
+      'How new and established patients in Oklahoma can request a video visit with Health Watch Medical Clinic. All requests require clinic confirmation.',
     metaDescriptionEs:
-      'Disponibilidad de telemedicina en Oklahoma City, OK. Las consultas por video pueden estar disponibles cuando sean clínicamente apropiadas. Llame al (405) 949-1552.',
+      'Cómo solicitar una consulta por video en Oklahoma para pacientes nuevos y actuales de Health Watch Medical Clinic. La clínica debe confirmar cada solicitud.',
     heroKeyword: 'telemedicine doctor Oklahoma City',
     heroKeywordEs: 'consulta médica por video en español Oklahoma City',
     icon: ICONS.video,
@@ -1048,7 +1044,11 @@ Para solicitar una consulta de telemedicina, llámenos al **(405) 949-1552**. Po
       },
       {
         q: 'How do I schedule a telemedicine visit?',
-        a: 'Call us at (405) 949-1552 to request a telemedicine appointment. A provider will determine whether a video visit is appropriate.',
+        a: 'New and established patients can request a visit through Healow. Established patients can also use the Patient Portal. Call (405) 949-1552 for help. Wait for clinic confirmation.',
+      },
+      {
+        q: 'How do I join a confirmed visit?',
+        a: 'Sign in to Healow or the Patient Portal, open your appointment and select the video visit option. Allow access to your camera and microphone and wait for your provider. Call (405) 949-1552 if you cannot find the appointment or connect.',
       },
       {
         q: 'Can I have my video visit in Spanish?',
@@ -1070,7 +1070,11 @@ Para solicitar una consulta de telemedicina, llámenos al **(405) 949-1552**. Po
       },
       {
         q: '¿Cómo agendo una consulta por video?',
-        a: 'Llámenos al (405) 949-1552 para solicitar una consulta de telemedicina. Un proveedor determinará si una consulta por video es apropiada.',
+        a: 'Los pacientes nuevos y actuales pueden solicitar una cita por Healow. Los pacientes actuales también pueden usar el portal. Llame al (405) 949-1552 si necesita ayuda. Espere la confirmación de la clínica.',
+      },
+      {
+        q: '¿Cómo me conecto a una consulta confirmada?',
+        a: 'Inicie sesión en Healow o en el portal del paciente, abra su cita y seleccione la opción de videoconsulta. Permita el acceso a la cámara y al micrófono y espere a su profesional de salud. Si no encuentra la cita o no puede conectarse, llame al (405) 949-1552.',
       },
       {
         q: '¿Puedo tener la consulta en español?',

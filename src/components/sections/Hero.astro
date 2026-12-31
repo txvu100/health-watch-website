@@ -1,68 +1,63 @@
 ---
 import ClinicPhoto from '../ui/ClinicPhoto.astro'
-import AppointmentLinks from '../ui/AppointmentLinks.astro'
 import Icon from '../ui/Icon.astro'
 import { CLINIC } from '../../data/clinic'
-import type { Lang } from '../../data/translations'
+import { route } from '../../data/routes'
+import { useTranslations, type Lang } from '../../data/translations'
 
 interface Props { lang: Lang }
 const { lang } = Astro.props
 const es = lang === 'es'
-const weekdays = CLINIC.hours.filter(h => h.opens24)
-const days = es ? [weekdays[0].dayEs,weekdays.at(-1)!.dayEs] : [weekdays[0].day,weekdays.at(-1)!.day]
+const t = useTranslations(lang)
 ---
-<section class="bg-ivory">
-  <div class="site-width grid items-center lg:grid-cols-[1fr_1.03fr] gap-5 sm:gap-9 xl:gap-16 py-7 sm:py-10 lg:py-16">
+<section class="bg-ivory border-b border-neutral-200">
+  <div class="site-width grid items-center lg:grid-cols-[1fr_1.03fr] gap-6 sm:gap-9 xl:gap-16 py-7 sm:py-10 lg:py-12">
     <div>
-      <p class="eyebrow mb-3 sm:mb-5">Oklahoma City, OK</p>
-      <h1 class="text-[clamp(2.05rem,3.9vw,3.375rem)] tracking-[-.038em]">
-        {es ? 'Atención primaria y preventiva para su familia' : 'Primary and preventive care for your family'}
-      </h1>
-      <p class="lead my-4 sm:my-6 max-w-xl">
-        {es
-          ? 'Le ofrecemos atención personalizada para sus consultas de rutina y cualquier inquietud de salud.'
-          : 'We offer personalized care for routine visits and new health concerns.'}
+      <p class="eyebrow mb-4">{es ? 'Medicina familiar' : 'Family medicine'}</p>
+      <h1>{es ? 'Atención primaria con calidez en cada etapa de la vida.' : 'Compassionate primary care for every stage of life.'}</h1>
+      <p class="lead my-5 max-w-xl">
+        {es ? 'Atención médica personalizada para personas y familias, desde recién nacidos hasta adultos mayores.'
+          : 'Personalized healthcare for individuals and families, from newborns to older adults.'}
       </p>
-      <AppointmentLinks {lang} />
+      <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+        <a href={route('contact',lang)} class="action"><Icon name="calendar" />{t.nav.bookAppointment}</a>
+        <a href={CLINIC.patientPortalUrl} class="action outline-action sm:hidden">{t.nav.patientPortal}</a>
+        <a href={`tel:${CLINIC.phoneE164}`} class="action outline-action"><Icon name="phone" />{es ? 'Llame al' : 'Call'} {CLINIC.phone}</a>
+      </div>
+      <p class="mt-4 text-base text-neutral-600">{es ? '¿Necesita atención hoy? Llame para confirmar si podemos atenderle sin cita.' : 'Need care today? Call us to confirm walk-in availability.'}</p>
     </div>
     <ClinicPhoto {lang} />
   </div>
 </section>
-<section class="border-y border-neutral-200" aria-label={es ? 'Planifique su visita' : 'Plan your visit'}>
-  <div class="site-width grid sm:grid-cols-2 lg:grid-cols-3 gap-y-4 sm:gap-y-6 py-6 sm:py-8">
-    <div class="visit">
-      <Icon name="location" size={27} />
-      <div>
-        <h2>{es ? 'Visítenos' : 'Visit us'}</h2>
-        <p>{CLINIC.address.street}, {CLINIC.address.city}, OK</p>
-        <a class="link" href={CLINIC.mapsDirectionsUrl}>{es ? 'Cómo llegar' : 'Get directions'} <Icon name="arrow" size={17} /></a>
+<section class="bg-mist" aria-label={es ? 'Opciones de atención' : 'Care options'}>
+  <div class="site-width grid md:grid-cols-3 py-5 sm:py-7 gap-y-4">
+    <a class="option" href={es ? '#seguros' : '#insurance'}>
+      <Icon name="card" size={26} />
+      <div><h2>{es ? 'Seguros y formas de pago' : 'Insurance & payment'}</h2>
+        <p>Medicare, Medicaid (SoonerCare), {es ? 'pago por cuenta propia' : 'self-pay'}</p>
       </div>
-    </div>
-    <div class="visit">
-      <Icon name="clock" size={27} />
-      <div>
-        <h2>{es ? 'Horario de atención' : 'Clinic hours'}</h2>
-        <p>{days.join('–')}, {weekdays[0].open} – {weekdays[0].close}</p>
-        <p>{es ? 'Sábados solo con cita previa' : 'Saturday by appointment only'}</p>
+    </a>
+    <a class="option" href={route('telemedicine',lang)}>
+      <Icon name="video" size={26} />
+      <div><h2>{es ? 'Consultas presenciales y virtuales' : 'In-person & virtual visits'}</h2>
+        <p class="link">{es ? 'Conozca la telemedicina' : 'Explore telemedicine'} <Icon name="arrow" size={16}/></p>
       </div>
-    </div>
-    <div class="visit">
-      <Icon name="card" size={27} />
-      <div>
-        <h2>{es ? 'Formas de pago' : 'Payment options'}</h2>
-        <p>Medicaid (SoonerCare), Medicare, {es ? 'seguros privados y pago por cuenta propia' : 'private plans and self-pay'}</p>
-        <a class="link" href={es ? '#seguros' : '#insurance'}>{es ? 'Ver seguros' : 'View insurance plans'} <Icon name="arrow" size={17} /></a>
+    </a>
+    <div class="option">
+      <Icon name="user" size={26} />
+      <div><h2>{es ? 'Atención para todas las edades' : 'Care for all ages'}</h2>
+        <p>{es ? 'Niños, adultos y adultos mayores' : 'Children, adults and older adults'}</p>
       </div>
     </div>
   </div>
 </section>
 <style>
-  .visit { display:flex; align-items:flex-start; gap:1rem; font-size:1.025rem; line-height:1.45; color:var(--color-neutral-600); }
-  .visit :global(svg) { color:var(--color-primary); }
-  .visit h2 { font-size:1.38rem; color:var(--color-navy); margin-bottom:.35rem; }
-  .visit .link { margin-top:.2rem; }
-  @media(min-width:64rem) {
-    .visit + .visit { border-left:1px solid var(--color-neutral-200); padding-left:clamp(1.4rem,3vw,3rem); }
-    .visit:not(:last-child) { padding-right:1.25rem; }
+  .option { display:flex; gap:.9rem; color:var(--color-neutral-600); font-size:1.02rem; line-height:1.4 }
+  .option :global(svg) { color:var(--color-primary) }
+  .option h2 { font-size:1.33rem; color:var(--color-navy); margin-bottom:.3rem }
+  .option:hover:is(a) h2 { text-decoration:underline }
+  @media(min-width:48rem) {
+    .option + .option { border-left:1px solid var(--color-neutral-200); padding-left:clamp(1rem,2.5vw,2.5rem) }
+    .option:not(:last-child) { padding-right:1rem }
   }
 </style>

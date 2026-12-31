@@ -1,87 +1,66 @@
 ---
 import { CLINIC } from '../../data/clinic'
-interface Props { lang?: 'en' | 'es' }
-const { lang = 'en' } = Astro.props
+import Icon from '../ui/Icon.astro'
+import type { Lang } from '../../data/translations'
+
+const { lang } = Astro.props as { lang: Lang }
 const es = lang === 'es'
-const content = es ? {
-  heading: 'Prepare su consulta por video',
-  needs: 'Qué necesita',
-  items: ['Un teléfono inteligente, tableta o computadora con cámara y micrófono', 'Una conexión estable a internet', 'Un lugar privado y tranquilo', 'Acceso a Healow o al Portal del Paciente'],
-  booking: 'Nuestro equipo confirmará si una consulta por video es apropiada y le indicará la fecha, la hora y cómo conectarse. Su solicitud no confirma una cita.',
-  intro: 'Puede acceder a su cita confirmada mediante la aplicación Healow o el Portal del Paciente. Conéctese unos 15 minutos antes y siga las instrucciones de la clínica.',
-  app: 'Mediante la aplicación Healow',
-  appSteps: [
-    'Descargue la aplicación Healow de App Store o Google Play y vincúlela con Health Watch Medical Clinic. Si necesita ayuda con la configuración o el código de la clínica, llámenos.',
-    'Inicie sesión, abra «Appointments» (Citas) y seleccione su cita por video.',
-    'Pulse «Start TeleVisit» (Iniciar televisita), complete la información solicitada y permita el acceso a la cámara y al micrófono.',
-    'Permanezca en la sala de espera virtual hasta que se conecte su proveedor.',
-  ],
-  portal: 'Mediante el Portal del Paciente',
-  portalSteps: [
-    'Abra el Portal del Paciente con el botón de abajo e inicie sesión usando el acceso proporcionado por la clínica.',
-    'Busque su cita y seleccione la opción de telemedicina o televisita.',
-    'Complete la información solicitada y permita el acceso a la cámara y al micrófono.',
-    'Entre a la sala de espera virtual y espere a su proveedor.',
-  ],
-  portalButton: 'Abrir el Portal del Paciente →',
-  help: '¿Todavía no tiene acceso al portal?',
-  helpText: 'La clínica debe proporcionarle acceso al Portal del Paciente antes de que pueda usarlo. Llame antes de su cita para solicitar acceso o ayuda con su cuenta. Nuestro equipo también puede ayudarle a configurar Healow.',
-  trouble: 'Si no aparece su cita, no puede iniciar sesión o tiene problemas con el video o el audio, llame a la clínica. Los nombres de los botones pueden variar según la versión de la aplicación o del portal.',
-  call: 'Llame al',
-} : {
-  heading: 'Get ready for your video visit',
-  needs: 'What you’ll need',
-  items: ['A smartphone, tablet or computer with a camera and microphone', 'A stable internet connection', 'A quiet, private space', 'Your Healow or Patient Portal access'],
-  booking: 'Our team will confirm whether a video visit is appropriate and provide your appointment date, time, and connection instructions. Your request does not confirm an appointment.',
-  intro: 'You can access your confirmed appointment through the Healow app or the Patient Portal. Sign in about 15 minutes early and follow the clinic’s visit instructions.',
-  app: 'Through the Healow app',
-  appSteps: [
-    'Download the Healow app from the App Store or Google Play and connect it to Health Watch Medical Clinic. Call us if you need help setting it up or finding the clinic’s practice code.',
-    'Sign in, open “Appointments,” and select your video appointment.',
-    'Tap “Start TeleVisit,” complete the requested information, and allow access to your camera and microphone.',
-    'Stay in the virtual waiting room until your provider joins.',
-  ],
-  portal: 'Through the Patient Portal',
-  portalSteps: [
-    'Open the Patient Portal using the button below and sign in with the access provided by the clinic.',
-    'Find your appointment and select the telemedicine or televisit option.',
-    'Complete the requested information and allow access to your camera and microphone.',
-    'Enter the virtual waiting room and wait for your provider.',
-  ],
-  portalButton: 'Open Patient Portal →',
-  help: 'Don’t have Patient Portal access yet?',
-  helpText: 'The clinic must provide Patient Portal access before you can use it. Call before your appointment to request access or get help with your account. Our team can also help you set up Healow.',
-  trouble: 'If your appointment is missing, you cannot sign in, or your video or audio is not working, call the clinic. Button names may vary with the app or portal version.',
-  call: 'Call',
-}
+const groups = [
+  {
+    title: es ? 'Pacientes nuevos' : 'New Patients',
+    steps: es ? [
+      'Descargue la aplicación Healow en su teléfono.',
+      'Regístrese, busque Health Watch Medical Clinic y solicite una consulta por video.',
+      'Complete su registro y espere a que la clínica confirme su cita.',
+    ] : [
+      'Download the Healow app on your phone.',
+      'Sign up, find Health Watch Medical Clinic and request a video visit.',
+      'Complete registration and wait for the clinic to confirm your appointment.',
+    ],
+    links: [
+      { href: CLINIC.healow.ios, label: 'Apple App Store' },
+      { href: CLINIC.healow.android, label: 'Google Play' },
+    ],
+  },
+  {
+    title: es ? 'Pacientes actuales' : 'Established Patients',
+    steps: es ? [
+      'Abra Healow o inicie sesión en el portal que le asignó la clínica.',
+      'Solicite una cita de telemedicina y espere la confirmación de la clínica.',
+      'A la hora programada, abra la cita confirmada y únase a la consulta por video.',
+    ] : [
+      'Open Healow or sign in to the patient portal provided by the clinic.',
+      'Request a telemedicine appointment and wait for the clinic to confirm.',
+      'At your scheduled time, open the confirmed appointment and join the video visit.',
+    ],
+    links: [
+      { href: CLINIC.healow.clinic, label: es ? 'Abrir Healow' : 'Open Healow' },
+      { href: CLINIC.patientPortalUrl, label: es ? 'Acceder al portal' : 'Access Patient Portal' },
+    ],
+  },
+]
 ---
-<section class="site-width split border-t border-neutral-200 section" aria-labelledby="telemedicine-guide">
-  <div>
-    <h2 id="telemedicine-guide">{content.heading}</h2>
-    <h3 class="text-2xl mt-6 mb-3">{content.needs}</h3>
-    <ul class="points text-neutral-600">{content.items.map(item => <li>{item}</li>)}</ul>
-  </div>
-  <div>
-    <p class="text-neutral-600 mb-4">{content.booking}</p>
-    <p class="text-neutral-600 mb-5">{content.intro}</p>
-    {[{ title: content.app, steps: content.appSteps }, { title: content.portal, steps: content.portalSteps }].map((method, index) => (
-      <details class="group border-t border-neutral-200">
-        <summary class="flex justify-between gap-4 py-4 cursor-pointer font-semibold text-xl hover:text-primary">
-          {method.title}<span aria-hidden="true" class="text-primary group-open:rotate-45">+</span>
-        </summary>
-        <ol class="list-decimal pl-6 space-y-2 pb-5 text-neutral-600">
-          {method.steps.map(step => <li class="pl-1">{step}</li>)}
+<section class="site-width py-10 sm:py-12" aria-labelledby="telemedicine-guide">
+  <h2 id="telemedicine-guide" class="mb-6">{es ? 'Cómo solicitar una consulta virtual' : 'How to Request a Virtual Visit'}</h2>
+  <div class="grid md:grid-cols-2 gap-5">
+    {groups.map(group => (
+      <section class="information-panel flex flex-col">
+        <h3>{group.title}</h3>
+        <ol class="list-decimal pl-5 space-y-2 mb-6 text-neutral-600 marker:font-semibold">
+          {group.steps.map(step => <li class="pl-1">{step}</li>)}
         </ol>
-        {index === 1 && <a href={CLINIC.patientPortalUrl} target="_blank" rel="noopener noreferrer" class="link mb-5">{content.portalButton}</a>}
-      </details>
+        <div class="mt-auto flex flex-wrap gap-3">
+          {group.links.map((link, index) => (
+            <a class:list={['action text-base w-full sm:w-auto', {'outline-action': index === 1}]} href={link.href}>
+              {link.label}<Icon name="external" size={17} />
+            </a>
+          ))}
+        </div>
+      </section>
     ))}
-    <details class="group border-y border-neutral-200">
-      <summary class="flex justify-between gap-4 py-4 cursor-pointer font-semibold text-xl hover:text-primary">
-        {content.help}<span aria-hidden="true" class="text-primary group-open:rotate-45">+</span>
-      </summary>
-      <p class="text-neutral-600">{content.helpText}</p>
-      <a href={`tel:${CLINIC.phoneE164}`} class="link my-4">{content.call} {CLINIC.phone}</a>
-      <p class="text-base text-neutral-600 pb-4">{content.trouble}</p>
-    </details>
   </div>
+  <p class="text-center mt-5">
+    {es ? '¿Necesita ayuda para registrarse o acceder al portal? Llame al' : 'Need help signing up or accessing the portal? Call'}{' '}
+    <a class="link whitespace-nowrap" href={`tel:${CLINIC.phoneE164}`}>{CLINIC.phone}</a>
+  </p>
 </section>

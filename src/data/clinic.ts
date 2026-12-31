@@ -62,6 +62,7 @@ export const CLINIC = {
   // above, which is what feeds GeoCoordinates JSON-LD and the geo.position meta.
   mapsEmbedUrl:
     'https://www.google.com/maps?q=1924+N+Portland+Ave,+Oklahoma+City,+OK+73107&output=embed',
+  mapsListingUrl: 'https://www.google.com/maps/search/?api=1&query=Health+Watch+Medical+Clinic+1924+N+Portland+Ave+Oklahoma+City+OK+73107',
   mapsDirectionsUrl:
     'https://www.google.com/maps/dir/?api=1&destination=1924+N+Portland+Ave,+Oklahoma+City,+OK+73107',
 
@@ -72,11 +73,17 @@ export const CLINIC = {
     facebook: 'https://www.facebook.com/profile.php?id=61589071013542',
     // Canonicalised: the supplied URL carried fbclid/app_id tracking params
     // from a share action, not a stable link — those expire and add nothing.
+    linkedin: 'https://www.linkedin.com/company/health-watch-clinic',
     instagram: 'https://www.instagram.com/healthwatchclinic/',
   },
 
   languages: ['English', 'Spanish'],
 
+  healow: {
+    ios: 'https://apps.apple.com/us/app/healow/id595012291',
+    android: 'https://play.google.com/store/apps/details?id=com.ecw.healow',
+    clinic: 'https://healow.com/apps/provider/helen-mboh-8775',
+  },
   patientPortalUrl: 'https://mycw28.eclinicalweb.com/portal2846/jsp/100mp/login_otp.jsp',
 
   siteUrl: 'https://healthwatchclinic.com',

@@ -1,47 +1,23 @@
 ---
 import { Image } from 'astro:assets'
 import photo from '../../assets/images/services/telemedicine.webp'
-import AppointmentLinks from '../ui/AppointmentLinks.astro'
-import Icon from '../ui/Icon.astro'
 import type { Lang } from '../../data/translations'
 
 const { lang } = Astro.props as { lang: Lang }
 const es = lang === 'es'
-const steps = [
-  { icon: 'calendar', label: es ? 'Solicite una cita' : 'Request a visit',
-    detail: es ? 'Llame para solicitar una consulta por video.' : 'Call the clinic and ask for a video visit.' },
-  { icon: 'mail', label: es ? 'Espere la confirmación' : 'Wait for confirmation',
-    detail: es ? 'Le diremos si es posible atenderle por video y cómo conectarse.' : 'We’ll let you know if a video visit is right for you and how to connect.' },
-  { icon: 'video', label: es ? 'Conéctese a su consulta' : 'Join your video visit',
-    detail: es ? 'Entre a Healow o al Portal del Paciente 15 minutos antes.' : 'Sign in to Healow or the Patient Portal 15 minutes early.' },
-] as const
 ---
-<section class="intro">
-  <div class="site-width section grid md:grid-cols-[1.12fr_1fr] items-center gap-5 md:gap-9 lg:gap-16">
+<section class="bg-mist">
+  <div class="site-width grid md:grid-cols-[1.5fr_1fr] items-center gap-6 lg:gap-16 py-8 sm:py-10">
     <div>
       <p class="eyebrow mb-4">{es ? 'Telemedicina' : 'Telemedicine'}</p>
-      <h1>{es ? 'Atención de calidad, desde la comodidad de su casa' : 'Quality care, from the comfort of home'}</h1>
-      <p class="lead my-5">{es
-        ? 'Hable con su profesional de salud por video cuando no sea necesario acudir a la clínica.'
-        : 'Meet with your provider by video for follow-ups and other visits that don’t require an in-person exam.'}</p>
-      <AppointmentLinks {lang} label={es ? 'Solicitar una videoconsulta' : 'Request a video visit'} />
+      <h1>{es ? 'Atención virtual desde casa' : 'Convenient Virtual Care'}</h1>
+      <p class="lead mt-4">{es
+        ? 'Tanto los pacientes nuevos como los actuales pueden solicitar una consulta por video desde casa.'
+        : 'New and established patients can request a video visit with our care team from home.'}</p>
+      <p class="mt-3 font-semibold">{es ? 'La clínica debe revisar y confirmar cada solicitud.' : 'Every request requires clinic review and confirmation.'}</p>
     </div>
-    <Image src={photo} widths={[400, 640, 900, 1200]} sizes="(min-width: 1280px) 540px, (min-width: 768px) 42vw, 94vw"
+    <Image src={photo} widths={[400, 640, 900, 1200]} sizes="(min-width: 1280px) 470px, (min-width: 768px) 38vw, 94vw"
       alt={es ? 'Una médica en una videoconsulta' : 'A doctor speaking with a patient by video'}
-      class="w-full aspect-[16/9] md:aspect-[5/4] object-cover object-[50%_25%] rounded-xl" loading="eager" fetchpriority="high" />
+      class="w-full aspect-[16/9] object-cover object-[50%_24%] rounded-lg" loading="eager" fetchpriority="high" />
   </div>
-</section>
-<section class="site-width section text-center" aria-labelledby="how-it-works">
-  <h2 id="how-it-works">{es ? 'Cómo funciona' : 'How it works'}</h2>
-  <ol class="mt-7 md:mt-10 grid sm:grid-cols-3 gap-5 sm:gap-0 sm:divide-x divide-neutral-200">
-    {steps.map(step => (
-      <li class="flex sm:flex-col items-start sm:items-center gap-x-4 gap-y-2 text-left sm:text-center sm:px-4 lg:px-10">
-        <span class="text-primary mt-1 sm:mb-2"><Icon name={step.icon} size={32} /></span>
-        <div>
-          <h3 class="font-sans font-bold tracking-tight text-xl lg:text-2xl">{step.label}</h3>
-          <p class="text-neutral-600 mt-1.5 leading-snug">{step.detail}</p>
-        </div>
-      </li>
-    ))}
-  </ol>
 </section>

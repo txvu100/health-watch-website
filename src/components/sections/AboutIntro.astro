@@ -1,53 +1,45 @@
 ---
-import ClinicPhoto from '../ui/ClinicPhoto.astro'
+import { Image } from 'astro:assets'
+import photo from '../../assets/images/services/physicals.webp'
 import { route } from '../../data/routes'
 import { type Lang } from '../../data/translations'
+import AppointmentLinks from '../ui/AppointmentLinks.astro'
 
 interface Props { lang: Lang }
 const { lang } = Astro.props
-const content = lang === 'es'
-  ? {
-      label: 'Sobre Health Watch Medical Clinic',
-      heading: 'Cuidamos la salud de toda su familia en cada etapa de la vida.',
-      paragraphs: [
-        'Health Watch Medical Clinic está en Oklahoma City. Tratamos enfermedades agudas, damos seguimiento a las afecciones crónicas y ofrecemos servicios de atención preventiva.',
-        'Nuestro objetivo es ayudarle a mantenerse saludable, atender sus inquietudes y ayudarle a tomar decisiones informadas sobre su atención médica. Escuchamos a nuestros pacientes y los apoyamos a ellos y a sus familias en cada paso.',
-        'Aceptamos pagos en efectivo, Medicaid, Medicare y la mayoría de los planes de salud comerciales.',
-        'Respetamos la cultura de cada paciente. Por lo general, contamos con personal que habla español.',
-      ],
-    }
-  : {
-      label: 'About Health Watch Medical Clinic',
-      heading: "Care for your entire family's health, every step of the way.",
-      paragraphs: [
-        'Health Watch Medical Clinic is located in Oklahoma City. We provide care for acute illnesses, ongoing management of chronic conditions, and preventive care services.',
-        'Our goal is to help patients stay healthy, address their health concerns, and help them make informed decisions about their health care. We focus on listening to our patients and supporting them and their families every step of the way.',
-        'We accept cash payments, Medicaid, Medicare, and most commercial health plans.',
-        'Our practice is culturally sensitive. We usually have Spanish-speaking staff.',
-      ],
-    }
+const es = lang === 'es'
+const sections = es ? [
+  ['Quiénes somos', 'En Health Watch Medical Clinic ofrecemos atención primaria integral a personas y familias de todas las edades. Tratamos enfermedades agudas, damos seguimiento a afecciones crónicas y ofrecemos servicios de prevención.'],
+  ['Nuestro enfoque', 'Queremos ayudarle a mantenerse saludable, atender sus inquietudes y tomar decisiones informadas sobre su salud. Escuchamos a nuestros pacientes y los acompañamos a ellos y a sus familias en cada paso.'],
+  ['Atención inclusiva', 'Ofrecemos atención respetuosa e inclusiva que tiene en cuenta su cultura. Por lo general, contamos con personal que habla español. Llame para confirmar la disponibilidad.'],
+] : [
+  ['Who We Are', 'At Health Watch Medical Clinic, we provide comprehensive primary care for individuals and families of all ages, including care for acute illnesses, ongoing management of chronic conditions, and preventive healthcare services.'],
+  ['Our Approach', 'Our goal is to help patients stay healthy, address their health concerns, and make informed decisions about their healthcare. We focus on listening to our patients and supporting them and their families every step of the way.'],
+  ['Inclusive Care', 'We are committed to providing culturally sensitive, respectful, and inclusive healthcare. Spanish-speaking staff are generally available. Please contact us to confirm.'],
+]
 ---
-
-<section class="intro">
-  <div class="site-width section grid lg:grid-cols-2 gap-10 xl:gap-16 items-center">
-    <div>
-      <p class="eyebrow mb-5">{content.label}</p>
-      <h1 class="mb-6">{content.heading}</h1>
-      <div class="reading">
-        {content.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-      </div>
-    </div>
-    <div>
-      <ClinicPhoto {lang} />
-      <div class="mt-6">
-        <h2 class="text-2xl mb-2">{lang === 'es' ? 'Opciones de cobertura' : 'Coverage options'}</h2>
-        <p class="text-neutral-600">
-          {lang === 'es'
-            ? 'SoonerCare, Medicare, muchos planes comerciales y pago por cuenta propia. Llame para confirmar nuestra participación y su cobertura.'
-            : 'SoonerCare, Medicare, many commercial plans, and self-pay. Call to confirm participation and coverage.'}
-        </p>
-        <a class="link mt-2" href={route('home',lang) + (lang === 'es' ? '#seguros' : '#insurance')}>{lang === 'es' ? 'Ver seguros' : 'View insurance plans'} →</a>
-      </div>
-    </div>
+<section class="site-width section grid lg:grid-cols-[1.24fr_1fr] gap-x-16 gap-y-7 items-start">
+  <div>
+    <p class="eyebrow mb-4">{es ? 'Sobre' : 'About'} Health Watch Medical Clinic</p>
+    <h1>{es ? 'Cuidamos la salud de toda su familia en cada etapa de la vida.' : "Care for your entire family's health, every step of the way."}</h1>
+    {sections.map(([heading, body]) => (
+      <section class="mt-6">
+        <h2 class="text-2xl mb-2">{heading}</h2>
+        <p class="text-neutral-600">{body}</p>
+      </section>
+    ))}
   </div>
+  <div class="flex flex-col gap-6 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+    <Image src={photo} widths={[400,640,900,1200]} sizes="(min-width:1024px) 45vw, 94vw"
+      alt={es ? 'Una profesional de salud le toma la presión arterial a una paciente' : 'A clinician checking a patient’s blood pressure'}
+      class="w-full rounded-lg aspect-[3/2] lg:aspect-[5/4] object-cover object-[50%_32%] order-last lg:order-first" loading="eager" />
+    <section class="bg-mist rounded-lg p-6 lg:p-8">
+      <h2 class="text-2xl mb-2">{es ? 'Seguros y formas de pago' : 'Insurance & Payment'}</h2>
+      <p class="text-neutral-600">{es
+        ? 'Aceptamos pagos por cuenta propia, Medicaid (SoonerCare), Medicare y la mayoría de los seguros comerciales. Llámenos para confirmar si aceptamos su plan y qué cubre.'
+        : 'We accept self-pay, Medicaid (SoonerCare), Medicare, and most commercial health insurance plans. Contact us to confirm participation and coverage.'}</p>
+      <a class="link mt-3" href={route('home',lang) + (es ? '#seguros' : '#insurance')}>{es ? 'Ver planes de seguro' : 'View insurance plans'} →</a>
+    </section>
+  </div>
+  <div class="lg:col-start-1"><AppointmentLinks {lang} /></div>
 </section>

@@ -18,7 +18,7 @@ export const HOMEPAGE_FAQS: FAQ[] = [
   },
   {
     q: 'Do you offer telemedicine appointments?',
-    a: 'Telemedicine availability depends on the patient’s location, medical condition, and whether an in-person examination is clinically necessary.',
+    a: 'Yes. New and established patients can request a video visit. You must be in Oklahoma at the time of the visit. The clinic reviews and confirms each request.',
   },
   {
     q: 'Do you have Spanish-speaking staff?',
@@ -45,7 +45,7 @@ export const HOMEPAGE_FAQS_ES: FAQ[] = [
   },
   {
     q: '¿Ofrecen consultas de telemedicina?',
-    a: 'La disponibilidad depende de su ubicación, su condición médica y de si es clínicamente necesario un examen en persona.',
+    a: 'Sí. Los pacientes nuevos y actuales pueden solicitar una consulta por video. Debe estar en Oklahoma durante la consulta. La clínica revisa y confirma cada solicitud.',
   },
   {
     q: '¿Tienen personal que habla español?',

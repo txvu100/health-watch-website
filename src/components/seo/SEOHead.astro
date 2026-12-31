@@ -94,7 +94,7 @@ const clinicSchema = {
   availableLanguage: CLINIC.languages,
   paymentAccepted: 'Insurance and self-pay',
   priceRange: '$',
-  sameAs: [CLINIC.social.facebook, CLINIC.social.instagram],
+  sameAs: Object.values(CLINIC.social),
   image: `${CLINIC.siteUrl}/og-default.jpg`,
   hasMap: CLINIC.mapsDirectionsUrl,
 }
